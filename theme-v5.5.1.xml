@@ -1,0 +1,3916 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateUrl='indie.xml' b:templateVersion='1.0.0' b:version='2' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+
+<!-- ============================================================
+     NovelReader &#8212; A Blogger theme for light novel / web novel sites
+     Author: Devin (for YourName)
+     License: MIT
+     ============================================================ -->
+
+<meta charset='utf-8'/>
+<meta content='IE=edge' http-equiv='X-UA-Compatible'/>
+<meta content='width=device-width,initial-scale=1,viewport-fit=cover' name='viewport'/>
+<meta content='#0f1115' name='theme-color'/>
+
+<!-- ===== Robots: index normal pages, NOINDEX search/label pages (duplicate content) ===== -->
+<b:if cond='data:view.isSearch or data:view.isArchive'>
+  <meta content='noindex,follow' name='robots'/>
+<b:else/>
+  <meta content='index,follow,max-image-preview:large' name='robots'/>
+</b:if>
+
+<!-- ===== Security headers (meta-equivalent) ===== -->
+<meta content='nosniff' http-equiv='X-Content-Type-Options'/>
+<meta content='strict-origin-when-cross-origin' name='referrer'/>
+<meta content='accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()' http-equiv='Permissions-Policy'/>
+
+<b:if cond='data:blog.isMobile'>
+  <meta content='width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=5' name='viewport'/>
+</b:if>
+
+<!-- ===== Title ===== -->
+<b:if cond='data:view.isHomepage'>
+  <title><data:blog.title/></title>
+<b:else/>
+  <title><data:blog.pageName/> &#8211; <data:blog.title/></title>
+</b:if>
+
+<!-- ===== SEO / Open Graph / Twitter ===== -->
+<b:if cond='data:view.isPost or data:view.isPage'>
+  <meta expr:content='data:blog.metaDescription ? data:blog.metaDescription : data:post.snippet' name='description'/>
+  <link expr:href='data:blog.canonicalUrl' rel='canonical'/>
+  <meta content='article' property='og:type'/>
+  <meta expr:content='data:post.title' property='og:title'/>
+  <meta expr:content='data:blog.canonicalUrl' property='og:url'/>
+  <meta expr:content='data:post.snippet' property='og:description'/>
+  <meta expr:content='data:blog.title' property='og:site_name'/>
+  <b:if cond='data:post.firstImageUrl'>
+    <meta expr:content='data:post.firstImageUrl' property='og:image'/>
+    <meta expr:content='data:post.firstImageUrl' name='twitter:image'/>
+  </b:if>
+  <meta content='summary_large_image' name='twitter:card'/>
+  <meta expr:content='data:post.title' name='twitter:title'/>
+  <meta expr:content='data:post.snippet' name='twitter:description'/>
+<b:else/>
+  <meta expr:content='data:blog.metaDescription' name='description'/>
+  <link expr:href='data:blog.canonicalHomepageUrl' rel='canonical'/>
+  <meta content='website' property='og:type'/>
+  <meta expr:content='data:blog.pageName ? data:blog.pageName : data:blog.title' property='og:title'/>
+  <meta expr:content='data:blog.canonicalUrl' property='og:url'/>
+  <meta expr:content='data:blog.metaDescription' property='og:description'/>
+  <meta expr:content='data:blog.title' property='og:site_name'/>
+  <meta content='summary_large_image' name='twitter:card'/>
+</b:if>
+
+<!-- ===== Structured data (Article + Breadcrumb) ===== -->
+<b:if cond='data:view.isPost'>
+  <script type='application/ld+json'>{
+    &quot;@context&quot;:&quot;https://schema.org&quot;,
+    &quot;@type&quot;:&quot;Article&quot;,
+    &quot;mainEntityOfPage&quot;:{&quot;@type&quot;:&quot;WebPage&quot;,&quot;@id&quot;:&quot;<data:blog.canonicalUrl/>&quot;},
+    &quot;headline&quot;:&quot;<data:post.title.jsonEscaped/>&quot;,
+    &quot;description&quot;:&quot;<data:post.snippet.jsonEscaped/>&quot;,<b:if cond='data:post.firstImageUrl'>
+    &quot;image&quot;:&quot;<data:post.firstImageUrl/>&quot;,</b:if>
+    &quot;datePublished&quot;:&quot;<data:post.date.iso8601/>&quot;,
+    &quot;dateModified&quot;:&quot;<data:post.date.iso8601/>&quot;,
+    &quot;author&quot;:{&quot;@type&quot;:&quot;Person&quot;,&quot;name&quot;:&quot;<data:post.author.name.jsonEscaped/>&quot;},
+    &quot;publisher&quot;:{&quot;@type&quot;:&quot;Organization&quot;,&quot;name&quot;:&quot;<data:blog.title.jsonEscaped/>&quot;}
+  }</script>
+  <script type='application/ld+json'>{
+    &quot;@context&quot;:&quot;https://schema.org&quot;,
+    &quot;@type&quot;:&quot;BreadcrumbList&quot;,
+    &quot;itemListElement&quot;:[
+      {&quot;@type&quot;:&quot;ListItem&quot;,&quot;position&quot;:1,&quot;name&quot;:&quot;Home&quot;,&quot;item&quot;:&quot;<data:blog.canonicalHomepageUrl/>&quot;},
+      {&quot;@type&quot;:&quot;ListItem&quot;,&quot;position&quot;:2,&quot;name&quot;:&quot;<data:post.title.jsonEscaped/>&quot;,&quot;item&quot;:&quot;<data:blog.canonicalUrl/>&quot;}
+    ]
+  }</script>
+</b:if>
+
+<!-- ===== Favicon ===== -->
+<b:include data='blog' name='all-head-content'/>
+
+<!-- ===== Theme variables / CSS ===== -->
+<b:skin version='1.1.0'><![CDATA[/*
+<Group description="Colors" selector=":root">
+  <Variable name="bg" description="Background" type="color" default="#ffffff" value="#ffffff"/>
+  <Variable name="bgSurface" description="Surface" type="color" default="#f6f7f9" value="#f6f7f9"/>
+  <Variable name="fg" description="Text" type="color" default="#1a1c20" value="#1a1c20"/>
+  <Variable name="fgMuted" description="Muted text" type="color" default="#5a6270" value="#5a6270"/>
+  <Variable name="accent" description="Accent" type="color" default="#3b82f6" value="#3b82f6"/>
+  <Variable name="borderColor" description="Border" type="color" default="#e5e7eb" value="#e5e7eb"/>
+</Group>
+<Group description="Reading" selector=":root">
+  <Variable name="readerFont" description="Reader font" type="font" default="Georgia, 'Times New Roman', serif" value="Georgia, &#39;Times New Roman&#39;, serif"/>
+  <Variable name="readerSize" description="Reader size" type="length" min="14px" max="24px" default="18px" value="18px"/>
+</Group>
+*/
+:root{
+  --bg:#ffffff;--bg-2:#f6f7f9;--fg:#1a1c20;--fg-2:#5a6270;
+  --accent:#3b82f6;--border:#e5e7eb;
+  --reader-font: Georgia, 'Times New Roman', serif;
+  --reader-size: 18px;
+  --reader-line: 1.75;
+  --radius: 10px;
+  --shadow: 0 1px 2px rgba(0,0,0,.06),0 4px 12px rgba(0,0,0,.05);
+}
+html[data-theme="dark"]{
+  --bg:#0f1115;--bg-2:#171a20;--fg:#e7e9ee;--fg-2:#9aa3b2;
+  --accent:#60a5fa;--border:#252932;
+  --shadow: 0 1px 2px rgba(0,0,0,.4),0 4px 16px rgba(0,0,0,.5);
+}
+html[data-theme="sepia"]{
+  --bg:#f4ecd8;--bg-2:#ece2c6;--fg:#2b2620;--fg-2:#6b5f4d;
+  --accent:#a05a2c;--border:#d8cdaa;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;cursor:pointer}
+
+/* ===== Top bar ===== */
+.nv-top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:saturate(180%) blur(10px);-webkit-backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--border)}
+.nv-top-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.nv-logo{font-weight:800;letter-spacing:-.01em;font-size:18px;color:var(--fg);white-space:nowrap}
+.nv-search{flex:1;display:flex;position:relative}
+.nv-search input{width:100%;padding:9px 12px 9px 36px;border-radius:999px;border:1px solid var(--border);background:var(--bg-2);color:var(--fg);outline:none}
+.nv-search input:focus{border-color:var(--accent)}
+.nv-search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);opacity:.6}
+.nv-iconbtn{background:transparent;border:1px solid var(--border);color:var(--fg);width:38px;height:38px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center}
+.nv-iconbtn:hover{background:var(--bg-2)}
+
+/* ===== Container ===== */
+.nv-wrap{max-width:1100px;margin:0 auto;padding:20px 16px 80px}
+.nv-h1{font-size:clamp(22px,3vw,30px);margin:8px 0 4px}
+.nv-sub{color:var(--fg-2);margin:0 0 16px}
+
+/* ===== Toolbar (sort/filter) ===== */
+.nv-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 16px}
+.nv-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:var(--bg-2);color:var(--fg);font-size:13px}
+.nv-chip[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:transparent}
+
+/* ===== Cards (novel list) ===== */
+.nv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.nv-card{background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .12s ease,box-shadow .12s ease}
+.nv-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.nv-cover{aspect-ratio:2/3;background:#0002;position:relative;overflow:hidden}
+.nv-cover img{width:100%;height:100%;object-fit:cover}
+.nv-badge{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;padding:3px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.04em}
+.nv-badge.completed{background:#16a34a}
+.nv-badge.ongoing{background:#2563eb}
+.nv-badge.hiatus{background:#d97706}
+.nv-card-body{padding:10px 12px 14px;display:flex;flex-direction:column;gap:6px}
+.nv-title{font-size:14px;font-weight:700;line-height:1.3;color:var(--fg);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nv-meta{font-size:12px;color:var(--fg-2);display:flex;flex-wrap:wrap;gap:4px 10px}
+.nv-tag{font-size:11px;color:var(--fg-2)}
+
+/* ===== Reader / Article ===== */
+.nv-reader{max-width:740px;margin:0 auto;padding:8px 4px}
+.nv-reader .nv-h1{font-family:var(--reader-font);font-weight:700}
+.nv-reader-meta{display:flex;flex-wrap:wrap;gap:10px 18px;color:var(--fg-2);font-size:13px;margin-bottom:18px}
+.nv-article{font-family:var(--reader-font);font-size:var(--reader-size);line-height:var(--reader-line);color:var(--fg)}
+.nv-article p{margin:0 0 1.1em}
+/* Force inheritance so Blogger Compose mode inline font sizing (the spans and
+   font tags that Blogger injects with style font-size 14pt and similar) does
+   not override the user's chosen reader size/font from the A-/A+/Aa toolbar.
+   Headings keep their own scaling via em-relative sizes below. */
+.nv-article p,.nv-article div,.nv-article span,.nv-article font,
+.nv-article li,.nv-article td,.nv-article a,.nv-article b,
+.nv-article strong,.nv-article em,.nv-article i,.nv-article u,
+.nv-article small,.nv-article big{
+  font-size:inherit!important;
+  font-family:inherit!important;
+  line-height:inherit!important;
+}
+.nv-article h1{font-size:1.6em}
+.nv-article h2{font-size:1.35em}
+.nv-article h3{font-size:1.18em}
+.nv-article h4{font-size:1.05em}
+.nv-article h2,.nv-article h3{font-family:var(--reader-font)}
+.nv-article img{margin:1em auto;border-radius:8px}
+.nv-article blockquote{border-left:3px solid var(--accent);padding:.2em 1em;color:var(--fg-2);background:var(--bg-2);border-radius:0 8px 8px 0}
+
+/* ===== Reader toolbar ===== */
+.nv-rtoolbar{position:sticky;top:54px;z-index:40;display:flex;gap:6px;flex-wrap:wrap;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:8px 0;margin:-8px 0 12px;border-bottom:1px solid var(--border)}
+.nv-rtoolbar button{padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-2);color:var(--fg);font-size:13px}
+.nv-rtoolbar button:hover{background:var(--bg)}
+.nv-rtoolbar .grow{flex:1}
+
+/* ===== Prev/Next nav ===== */
+.nv-pn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0}
+.nv-pn a, .nv-pn .nv-pn-disabled{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-2);color:var(--fg);min-height:54px}
+.nv-pn .nv-pn-disabled{opacity:.4;pointer-events:none}
+.nv-pn .label{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--fg-2)}
+.nv-pn .name{font-size:14px;font-weight:600;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.nv-pn .next{justify-content:flex-end;text-align:right}
+
+/* ===== Sticky bottom nav (mobile reader) ===== */
+.nv-bottom{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;background:color-mix(in srgb,var(--bg) 95%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--border);padding:8px env(safe-area-inset-right) calc(8px + env(safe-area-inset-bottom)) env(safe-area-inset-left)}
+.nv-bottom a, .nv-bottom button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px;border:none;background:transparent;color:var(--fg);font-size:13px}
+.nv-bottom a + a, .nv-bottom button + a, .nv-bottom a + button{border-left:1px solid var(--border)}
+.nv-bottom a[aria-disabled="true"]{opacity:.35;pointer-events:none}
+
+/* ===== Reading progress bar ===== */
+.nv-progress{position:fixed;left:0;top:0;height:3px;width:0%;background:var(--accent);z-index:70;transition:width .1s linear}
+
+/* ===== Focus mode ===== */
+html.focus .nv-top, html.focus .nv-bottom, html.focus .nv-rtoolbar, html.focus footer.nv-foot{display:none!important}
+html.focus .nv-wrap{padding-top:0}
+
+/* ===== ToC drawer ===== */
+.nv-drawer{position:fixed;inset:0;z-index:80;display:none}
+.nv-drawer[open]{display:block}
+.nv-drawer .scrim{position:absolute;inset:0;background:rgba(0,0,0,.4)}
+.nv-drawer .panel{position:absolute;right:0;top:0;bottom:0;width:min(420px,90vw);background:var(--bg);border-left:1px solid var(--border);box-shadow:var(--shadow);display:flex;flex-direction:column}
+.nv-drawer header{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.nv-drawer header h3{margin:0;font-size:16px}
+.nv-drawer .list{overflow:auto;padding:6px 0}
+.nv-drawer .list a{display:block;padding:10px 16px;color:var(--fg);border-bottom:1px solid var(--border)}
+.nv-drawer .list a.current{background:var(--bg-2);font-weight:600}
+
+/* ===== Ads ===== */
+.nv-ad{display:flex;justify-content:center;margin:20px 0;min-height:90px}
+.nv-ad-inarticle{margin:24px auto}
+
+/* ===== Footer ===== */
+footer.nv-foot{border-top:1px solid var(--border);color:var(--fg-2);font-size:13px;padding:32px 16px 24px;background:var(--bg-2)}
+.nv-foot-inner{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.nv-foot-brand{display:flex;flex-direction:column;align-items:center;gap:2px}
+.nv-foot-brand strong{color:var(--fg);font-size:20px;letter-spacing:.02em;font-weight:800}
+.nv-foot-tag{color:var(--fg-2);font-size:13px;font-style:italic}
+.nv-foot-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px}
+.nv-foot-nav a{color:var(--fg-2);text-decoration:none;font-size:13px;padding:4px 2px;border-bottom:1px dashed transparent}
+.nv-foot-nav a:hover{color:var(--fg);border-bottom-color:var(--border);text-decoration:none}
+.nv-foot-meta{color:var(--fg-2);font-size:12px;opacity:.85}
+
+/* ===== Cookie banner ===== */
+.nv-cookie{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%) translateY(120%);z-index:90;width:min(640px,calc(100vw - 24px));background:var(--bg);color:var(--fg);border:1px solid var(--border);border-radius:14px;box-shadow:0 8px 32px rgba(0,0,0,.18),var(--shadow);padding:18px 20px;display:flex;flex-direction:column;gap:14px;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s;opacity:0;pointer-events:none}
+.nv-cookie[data-open="1"]{transform:translateX(-50%) translateY(0);opacity:1;pointer-events:auto}
+.nv-cookie-body h3{margin:0 0 6px;font-size:16px;font-weight:700}
+.nv-cookie-body p{margin:0;font-size:13.5px;line-height:1.55;color:var(--fg-2)}
+.nv-cookie-body a{color:var(--accent)}
+.nv-cookie-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.nv-cookie-btn{padding:10px 18px;border-radius:10px;font-size:14px;font-weight:600;border:1px solid var(--border);cursor:pointer;transition:transform .08s,background .15s}
+.nv-cookie-btn:active{transform:scale(.97)}
+.nv-cookie-btn.primary{background:var(--accent);border-color:transparent;color:#fff}
+.nv-cookie-btn.primary:hover{filter:brightness(1.08)}
+.nv-cookie-btn.ghost{background:transparent;color:var(--fg)}
+.nv-cookie-btn.ghost:hover{background:var(--bg-2)}
+@media (max-width:520px){
+  .nv-cookie{padding:16px}
+  .nv-cookie-actions{flex-direction:column-reverse}
+  .nv-cookie-btn{width:100%}
+}
+
+/* ===== Loading skeleton ===== */
+.nv-skeleton{background:linear-gradient(90deg,var(--bg-2) 0%,color-mix(in srgb,var(--bg-2) 60%,var(--border)) 50%,var(--bg-2) 100%);background-size:200% 100%;animation:nv-sk 1.2s ease-in-out infinite;border-radius:8px}
+@keyframes nv-sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* ===== Search results ===== */
+.nv-search-results{position:absolute;top:46px;left:0;right:0;background:var(--bg);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);max-height:60vh;overflow:auto;display:none}
+.nv-search-results[data-open="1"]{display:block}
+.nv-search-results a{display:flex;gap:10px;padding:10px 12px;color:var(--fg);border-bottom:1px solid var(--border)}
+.nv-search-results a:last-child{border-bottom:0}
+.nv-search-results img{width:36px;height:54px;object-fit:cover;border-radius:4px;background:var(--bg-2)}
+.nv-search-results .t{font-size:14px;font-weight:600}
+.nv-search-results .s{font-size:12px;color:var(--fg-2)}
+
+/* ===== Misc ===== */
+.nv-empty{padding:40px 16px;text-align:center;color:var(--fg-2)}
+@media (max-width:600px){
+  .nv-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+  .nv-pn .name{font-size:13px}
+}
+@media print{
+  .nv-top,.nv-bottom,.nv-rtoolbar,.nv-pn,.nv-progress,footer.nv-foot,.nv-ad{display:none!important}
+}
+
+/* ===== Continue Reading section (homepage) ===== */
+.nv-continue{margin:0 0 22px}
+.nv-continue-head{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.nv-continue-head h2{margin:0;font-size:18px;font-weight:700;color:var(--fg)}
+.nv-continue-head .grow{flex:1}
+.nv-continue-head .nv-link{font-size:13px;color:var(--fg-2);background:none;border:0;cursor:pointer;padding:4px 8px;border-radius:6px}
+.nv-continue-head .nv-link:hover{background:var(--bg-2);color:var(--fg)}
+.nv-continue-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.nv-continue-card{display:flex;gap:10px;padding:8px;border:1px solid var(--border);border-radius:12px;background:var(--bg-2);text-decoration:none;color:var(--fg);transition:transform .12s,box-shadow .12s}
+.nv-continue-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);text-decoration:none}
+.nv-continue-cover{flex:0 0 56px;aspect-ratio:2/3;background:#0002;border-radius:6px;overflow:hidden}
+.nv-continue-cover img{width:100%;height:100%;object-fit:cover}
+.nv-continue-meta{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.nv-continue-novel{font-size:13px;font-weight:700;line-height:1.25;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.nv-continue-chap{font-size:12px;color:var(--fg-2);line-height:1.3;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.nv-continue-time{font-size:11px;color:var(--fg-2);opacity:.85}
+
+/* ===== Continue Reading banner (novel-detail page) ===== */
+.nv-continue-banner{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:18px 0;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--bg-2)}
+.nv-continue-banner .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--fg-2)}
+.nv-continue-banner .ttl{font-size:14px;font-weight:600;color:var(--fg)}
+.nv-continue-banner .time{font-size:12px;color:var(--fg-2)}
+.nv-continue-banner .grow{flex:1;min-width:80px}
+.nv-continue-banner a.go{display:inline-block;padding:9px 16px;background:var(--accent);color:#fff;border-radius:8px;font-weight:600;font-size:13px;text-decoration:none}
+.nv-continue-banner a.go:hover{filter:brightness(1.08);text-decoration:none}
+
+/* ===== Modal (used by Continue Reading "See all") ===== */
+.nv-modal{position:fixed;inset:0;z-index:90;display:none}
+.nv-modal[open]{display:block}
+.nv-modal .scrim{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.nv-modal .panel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,92vw);max-height:80vh;overflow:hidden;background:var(--bg);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.nv-modal header{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.nv-modal header h3{margin:0;font-size:16px}
+.nv-modal header .grow{flex:1}
+.nv-modal header button{background:none;border:0;color:var(--fg-2);font-size:13px;cursor:pointer;padding:6px 10px;border-radius:6px}
+.nv-modal header button:hover{background:var(--bg-2);color:var(--fg)}
+.nv-modal .body{overflow:auto;padding:8px 0}
+.nv-modal .body a{display:flex;gap:10px;padding:10px 16px;color:var(--fg);text-decoration:none;border-bottom:1px solid var(--border)}
+.nv-modal .body a:last-child{border-bottom:0}
+.nv-modal .body a:hover{background:var(--bg-2);text-decoration:none}
+.nv-modal .body img{width:36px;height:54px;object-fit:cover;border-radius:4px;background:var(--bg-2);flex:0 0 36px}
+.nv-modal .body .nv-continue-meta{flex:1}
+.nv-modal .body .nv-empty{padding:30px 16px}
+
+/* ===== Scroll-to-top floating button ===== */
+.nv-totop{position:fixed;right:16px;bottom:16px;z-index:55;width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:var(--bg-2);color:var(--fg);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .18s,transform .18s,visibility .18s}
+.nv-totop[data-show="1"]{opacity:.95;visibility:visible;transform:translateY(0)}
+.nv-totop:hover{opacity:1;background:var(--bg);color:var(--accent)}
+@media (max-width:520px){
+  .nv-totop{right:12px;bottom:calc(60px + env(safe-area-inset-bottom,0px))}
+}
+html.focus .nv-totop{display:none!important}
+body.nv-modal-open{overflow:hidden}
+
+/* Hide widget chrome we don't want visible */
+.widget h2.title{display:none}
+
+/* Hide Blogger's mandatory Attribution widget (the "Powered by Blogger" + B logo).
+   The widget is required to exist in the XML, but Blogger injects its content
+   server-side regardless of how we override the includable. We force-hide it here. */
+.hidden,
+#Attribution1,
+.widget.Attribution,
+#footer.section,
+#footer > .widget,
+.blogger-iframe-colorize,
+#b-navbar,
+#navbar,
+#navbar-iframe,
+.b-mobile,
+.b-mobile-credit{display:none!important;visibility:hidden!important;height:0!important;width:0!important;overflow:hidden!important;position:absolute!important;left:-9999px!important;top:-9999px!important}
+]]></b:skin>
+
+<b:template-skin>
+<![CDATA[
+body{min-width:0}
+.row{display:block}
+.section{margin:0}
+]]>
+</b:template-skin>
+
+<!-- =============== AdSense loader (Auto Ads) =============== -->
+<script async='async' crossorigin='anonymous' src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX'/>
+</head>
+
+<body expr:class='&quot;nv-body view-&quot; + (data:view.type ? data:view.type : &quot;index&quot;)'>
+
+<div class='nv-progress' id='nvProgress'/>
+
+<!-- =============== HEADER =============== -->
+<header class='nv-top' role='banner'>
+  <div class='nv-top-inner'>
+    <a class='nv-logo' expr:href='data:blog.canonicalHomepageUrl' expr:title='data:blog.title'><data:blog.title/></a>
+    <div class='nv-search'>
+      <svg aria-hidden='true' fill='none' height='16' stroke='currentColor' stroke-width='2' viewBox='0 0 24 24' width='16'><circle cx='11' cy='11' r='7'/><path d='m21 21-3.5-3.5'/></svg>
+      <input aria-label='Search' autocomplete='off' id='nvSearch' placeholder='Search novels &amp; chapters…' type='search'/>
+      <div class='nv-search-results' id='nvSearchResults'/>
+    </div>
+    <button aria-label='Open chapter list' class='nv-iconbtn' id='nvTocBtn' title='Chapters' type='button'>
+      <svg aria-hidden='true' fill='none' height='18' stroke='currentColor' stroke-width='2' viewBox='0 0 24 24' width='18'><path d='M4 6h16M4 12h16M4 18h10'/></svg>
+    </button>
+    <button aria-label='Toggle theme' class='nv-iconbtn' id='nvThemeBtn' title='Theme' type='button'>
+      <svg aria-hidden='true' fill='none' height='18' stroke='currentColor' stroke-width='2' viewBox='0 0 24 24' width='18'><path d='M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z'/></svg>
+    </button>
+  </div>
+
+  <b:section class='hidden' id='header' maxwidgets='1' name='Hidden Header' showaddelement='no'>
+    <b:widget id='Header1' locked='true' title='YOUR_SITE_NAME (Header)' type='Header' version='2' visible='true'>
+      <b:widget-settings>
+        <b:widget-setting name='displayUrl'/>
+        <b:widget-setting name='displayHeight'>0</b:widget-setting>
+        <b:widget-setting name='sectionWidth'>-1</b:widget-setting>
+        <b:widget-setting name='useImage'>false</b:widget-setting>
+        <b:widget-setting name='shrinkToFit'>false</b:widget-setting>
+        <b:widget-setting name='imagePlacement'>BEHIND</b:widget-setting>
+        <b:widget-setting name='displayWidth'>0</b:widget-setting>
+      </b:widget-settings>
+      <b:includable id='main'><div style='display:none'><b:include name='title'/></div></b:includable>
+      <b:includable id='behindImageStyle'>
+    <b:if cond='data:sourceUrl'>
+      <b:include cond='data:this.image' data='{                    image: data:this.image,                    selector: &quot;.header-widget&quot;                  }' name='responsiveImageStyle'/>
+      <style type='text/css'>
+        .header-widget {
+          background-position: <data:blog.locale.languageAlignment/>;
+          background-repeat: no-repeat;
+          background-size: cover;
+        }
+      </style>
+    </b:if>
+  </b:includable>
+      <b:includable id='description'>
+    <p>
+      <data:this.description/>
+    </p>
+  </b:includable>
+      <b:includable id='image'>
+    <a class='header-image-wrapper' expr:href='data:blog.homepageUrl'>
+      <b:include data='{                                                 image: data:image,                                                 altText: data:blog.title.escaped,                                                 originalWidth: data:width,                                                 originalHeight: data:height                                               }' name='responsiveImage'/>
+    </a>
+  </b:includable>
+      <b:includable id='title'>
+    <h1>
+      <b:tag cond='data:view.url != data:blog.homepageUrl' expr:href='data:blog.homepageUrl' name='a'>
+        <data:title/>
+      </b:tag>
+    </h1>
+  </b:includable>
+    </b:widget>
+  </b:section>
+</header>
+
+<main class='nv-wrap' id='nvMain' role='main'>
+
+<!-- =============== AdSense (above content) =============== -->
+<div class='nv-ad nv-ad-top' data-ad-slot='top'/>
+
+<b:section class='main-section' id='main' name='Main' showaddelement='yes'>
+  <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
+    <b:widget-settings>
+      <b:widget-setting name='showDateHeader'>false</b:widget-setting>
+      <b:widget-setting name='style.textcolor'>#ffffff</b:widget-setting>
+      <b:widget-setting name='showShareButtons'>true</b:widget-setting>
+      <b:widget-setting name='showCommentLink'>true</b:widget-setting>
+      <b:widget-setting name='style.urlcolor'>#ffffff</b:widget-setting>
+      <b:widget-setting name='showAuthor'>false</b:widget-setting>
+      <b:widget-setting name='style.linkcolor'>#ffffff</b:widget-setting>
+      <b:widget-setting name='style.unittype'>TextAndImage</b:widget-setting>
+      <b:widget-setting name='style.bgcolor'>#ffffff</b:widget-setting>
+      <b:widget-setting name='timestampLabel'>-</b:widget-setting>
+      <b:widget-setting name='reactionsLabel'/>
+      <b:widget-setting name='showAuthorProfile'>false</b:widget-setting>
+      <b:widget-setting name='style.layout'>1x1</b:widget-setting>
+      <b:widget-setting name='showLabels'>true</b:widget-setting>
+      <b:widget-setting name='showLocation'>false</b:widget-setting>
+      <b:widget-setting name='postLabelsLabel'/>
+      <b:widget-setting name='showTimestamp'>true</b:widget-setting>
+      <b:widget-setting name='postsPerAd'>10</b:widget-setting>
+      <b:widget-setting name='showBacklinks'>false</b:widget-setting>
+      <b:widget-setting name='style.bordercolor'>#ffffff</b:widget-setting>
+      <b:widget-setting name='showInlineAds'>true</b:widget-setting>
+      <b:widget-setting name='showReactions'>false</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+    <b:if cond='data:view.isMultipleItems'>
+      <b:include name='nv-list'/>
+    <b:else/>
+      <b:if cond='data:view.isSingleItem'>
+        <b:include name='nv-single'/>
+      <b:else/>
+        <b:include name='nv-list'/>
+      </b:if>
+    </b:if>
+  </b:includable>
+    <b:includable id='aboutPostAuthor'>
+  <div class='author-name'>
+    <a class='g-profile' expr:href='data:post.author.profileUrl' rel='author' title='author profile'>
+      <span>
+        <data:post.author.name/>
+      </span>
+    </a>
+  </div>
+  <div>
+    <span class='author-desc'>
+      <data:post.author.aboutMe/>
+    </span>
+  </div>
+</b:includable>
+    <b:includable id='addComments'>
+  <a expr:href='data:post.commentsUrl' expr:onclick='data:post.commentsUrlOnclick'>
+    <b:message name='messages.postAComment'/>
+  </a>
+</b:includable>
+    <b:includable id='backlinks' var='post'/>
+    <b:includable id='commentAuthorAvatar'>
+  <div class='avatar-image-container'>
+    <img class='author-avatar' expr:src='data:comment.authorAvatarSrc' height='35' width='35'/>
+  </div>
+</b:includable>
+    <b:includable id='commentDeleteIcon' var='comment'>
+  <span expr:class='&quot;item-control &quot; + data:comment.adminClass'>
+    <b:if cond='data:showCmtPopup'>
+      <div class='goog-toggle-button'>
+        <div class='goog-inline-block comment-action-icon'/>
+      </div>
+    <b:else/>
+      <a class='comment-delete' expr:href='data:comment.deleteUrl' expr:title='data:messages.deleteComment'>
+        <img src='https://resources.blogblog.com/img/icon_delete13.gif'/>
+      </a>
+    </b:if>
+  </span>
+</b:includable>
+    <b:includable id='commentForm' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <h4 id='comment-post-message'><data:messages.postAComment/></h4>
+    <b:if cond='data:this.messages.blogComment != &quot;&quot;'>
+      <p><data:this.messages.blogComment/></p>
+    </b:if>
+    <b:include data='post' name='commentFormIframeSrc'/>
+    <iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight ?: &quot;90px&quot;' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+  </div>
+</b:includable>
+    <b:includable id='commentFormIframeSrc' var='post'>
+  <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+</b:includable>
+    <b:includable id='commentItem' var='comment'>
+  <div class='comment' expr:id='&quot;c&quot; + data:comment.id'>
+    <b:include cond='data:blog.enabledCommentProfileImages' name='commentAuthorAvatar'/>
+
+    <div class='comment-block'>
+      <div class='comment-author'>
+        <b:if cond='data:comment.authorUrl'>
+          <b:message name='messages.authorSaidWithLink'>
+            <b:param expr:value='data:comment.author' name='authorName'/>
+            <b:param expr:value='data:comment.authorUrl' name='authorUrl'/>
+          </b:message>
+        <b:else/>
+          <b:message name='messages.authorSaid'>
+            <b:param expr:value='data:comment.author' name='authorName'/>
+          </b:message>
+        </b:if>
+      </div>
+      <div expr:class='&quot;comment-body&quot; + (data:comment.isDeleted ? &quot; deleted&quot; : &quot;&quot;)'>
+        <data:comment.body/>
+      </div>
+      <div class='comment-footer'>
+        <span class='comment-timestamp'>
+          <a expr:href='data:comment.url' title='comment permalink'>
+            <data:comment.timestamp/>
+          </a>
+          <b:include data='comment' name='commentDeleteIcon'/>
+        </span>
+      </div>
+    </div>
+  </div>
+</b:includable>
+    <b:includable id='commentList' var='comments'>
+  <div id='comments-block'>
+    <b:loop values='data:comments' var='comment'>
+      <b:include data='comment' name='commentItem'/>
+    </b:loop>
+  </div>
+</b:includable>
+    <b:includable id='commentPicker' var='post'>
+  <b:if cond='data:post.showThreadedComments'>
+    <b:include data='post' name='threadedComments'/>
+  <b:else/>
+    <b:include data='post' name='comments'/>
+  </b:if>
+</b:includable>
+    <b:includable id='comments' var='post'/>
+    <b:includable id='commentsTitle'>
+  <h3 class='title'><data:messages.comments/></h3>
+</b:includable>
+    <b:includable id='feedLinks'>
+  <b:if cond='!data:view.isPost'> <!-- Blog feed links -->
+    <b:if cond='data:feedLinks'>
+      <div class='blog-feeds'>
+        <b:include data='feedLinks' name='feedLinksBody'/>
+      </div>
+    </b:if>
+  <b:else/> <!--Post feed links -->
+    <div class='post-feeds'>
+      <b:loop values='data:posts' var='post'>
+        <b:if cond='data:post.allowComments and data:post.feedLinks'>
+          <b:include data='post.feedLinks' name='feedLinksBody'/>
+        </b:if>
+      </b:loop>
+    </div>
+  </b:if>
+</b:includable>
+    <b:includable id='feedLinksBody' var='links'>
+  <div class='feed-links'>
+  <data:messages.subscribeTo/>
+  <b:loop values='data:links' var='f'>
+     <a class='feed-link' expr:href='data:f.url' expr:type='data:f.mimeType' target='_blank'><data:f.name/> (<data:f.feedType/>)</a>
+  </b:loop>
+  </div>
+</b:includable>
+    <b:includable id='homePageLink'>
+  <a class='home-link' expr:href='data:blog.homepageUrl'>
+    <data:messages.home/>
+  </a>
+</b:includable>
+    <b:includable id='iframeComments' var='post'>
+  <!-- G+ comments, no longer available. The includable is retained for backwards-compatibility. -->
+</b:includable>
+    <b:includable id='inlineAd' var='post'>
+  <b:if cond='!data:view.isPreview'>
+    <b:if cond='data:this.adCode or data:this.adClientId or data:blog.adsenseClientId'>
+      <!-- Ad -->
+      <div class='inline-ad'>
+        <b:if cond='data:this.adCode != &quot;&quot;'>
+          <data:this.adCode/>
+        <b:else/>
+          <b:include cond='data:this.adClientId or data:blog.adsenseClientId' name='defaultAdUnit'/>
+        </b:if>
+      </div>
+    </b:if>
+  <b:else/>
+    <div class='inline-ad'>
+      <div class='inline-ad-placeholder'>
+        <span><b:message name='messages.adsGoHere'/></span>
+      </div>
+    </div>
+  </b:if>
+</b:includable>
+    <b:includable id='nextPageLink'>
+  <a class='blog-pager-older-link' expr:href='data:olderPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-older-link&quot;' expr:title='data:messages.olderPosts'>
+    <data:messages.olderPosts/>
+  </a>
+</b:includable>
+    <b:includable id='nextprev'/>
+    <b:includable id='nv-list'>
+    <b:if cond='data:view.isLabelSearch'>
+      <h1 class='nv-h1'><data:view.search.label/></h1>
+      <p class='nv-sub' id='nvLabelSub'>All chapters in this novel</p>
+    <b:elseif cond='data:view.isSearch'/>
+      <h1 class='nv-h1'>Search: <data:view.search.query/></h1>
+      <p class='nv-sub'>Showing posts matching your query.</p>
+    <b:elseif cond='data:view.isArchive'/>
+      <h1 class='nv-h1'>Archive</h1>
+    <b:else/>
+      <h1 class='nv-h1'>Latest Novels</h1>
+      <p class='nv-sub'>Discover light novels &amp; web novels. Click a cover to start reading.</p>
+    </b:if>
+
+    <b:if cond='not data:view.isLabelSearch'>
+      <section class='nv-continue' hidden='hidden' id='nvContinue'>
+        <div class='nv-continue-head'>
+          <h2>Continue Reading</h2>
+          <span class='grow'/>
+          <button class='nv-link' id='nvContinueAll' type='button'>See all</button>
+          <button class='nv-link' id='nvContinueClear' type='button'>Clear</button>
+        </div>
+        <div class='nv-continue-list' id='nvContinueList'/>
+      </section>
+
+      <div class='nv-toolbar' id='nvToolbar'>
+        <button aria-pressed='true' class='nv-chip' data-sort='latest' type='button'>Latest</button>
+        <button aria-pressed='false' class='nv-chip' data-sort='az' type='button'>A&#8211;Z</button>
+        <button aria-pressed='false' class='nv-chip' data-sort='popular' type='button'>Popular</button>
+        <span style='flex:1'/>
+        <button aria-pressed='false' class='nv-chip' data-filter='ongoing' type='button'>Ongoing</button>
+        <button aria-pressed='false' class='nv-chip' data-filter='completed' type='button'>Completed</button>
+      </div>
+    </b:if>
+
+    <!-- If we're inside a label feed (single novel), render chapter list; otherwise render novel grid (always JS-fetched from feed for accuracy). -->
+    <b:if cond='data:view.isLabelSearch'>
+      <div class='nv-list-chapters' expr:data-label='data:view.search.label' id='nvChapterList'>
+        <div class='nv-skeleton' style='height:48px;margin-bottom:6px'/>
+        <div class='nv-skeleton' style='height:48px;margin-bottom:6px'/>
+        <div class='nv-skeleton' style='height:48px;margin-bottom:6px'/>
+      </div>
+    <b:else/>
+      <div class='nv-grid' data-mode='novels' id='nvGrid'>
+        <div class='nv-card'><div class='nv-cover nv-skeleton'/><div class='nv-card-body'><div class='nv-skeleton' style='height:14px'/><div class='nv-skeleton' style='height:12px;width:60%'/></div></div>
+        <div class='nv-card'><div class='nv-cover nv-skeleton'/><div class='nv-card-body'><div class='nv-skeleton' style='height:14px'/><div class='nv-skeleton' style='height:12px;width:60%'/></div></div>
+        <div class='nv-card'><div class='nv-cover nv-skeleton'/><div class='nv-card-body'><div class='nv-skeleton' style='height:14px'/><div class='nv-skeleton' style='height:12px;width:60%'/></div></div>
+        <div class='nv-card'><div class='nv-cover nv-skeleton'/><div class='nv-card-body'><div class='nv-skeleton' style='height:14px'/><div class='nv-skeleton' style='height:12px;width:60%'/></div></div>
+      </div>
+      <noscript><p class='nv-empty'>JavaScript is required to browse the novel catalog.</p></noscript>
+    </b:if>
+
+    <!-- Pagination (only used as graceful fallback; main browsing happens via grid + search).
+         Hidden on label-search pages because the chapter list is JS-fetched as a single complete view. -->
+    <b:if cond='(data:newerPageUrl or data:olderPageUrl) and not data:view.isLabelSearch'>
+      <div class='nv-pn' style='margin-top:24px'>
+        <b:if cond='data:newerPageUrl'>
+          <a expr:href='data:newerPageUrl'><div><div class='label'>&#8592; Newer</div><div class='name'>Previous page</div></div></a>
+        <b:else/>
+          <span class='nv-pn-disabled'><div><div class='label'>&#8592; Newer</div><div class='name'>&#8212;</div></div></span>
+        </b:if>
+        <b:if cond='data:olderPageUrl'>
+          <a class='next' expr:href='data:olderPageUrl'><div><div class='label'>Older &#8594;</div><div class='name'>Next page</div></div></a>
+        <b:else/>
+          <span class='nv-pn-disabled'><div><div class='label'>Older &#8594;</div><div class='name'>&#8212;</div></div></span>
+        </b:if>
+      </div>
+    </b:if>
+  </b:includable>
+    <b:includable id='nv-single'>
+    <b:loop values='data:posts' var='post'>
+      <article class='nv-reader' expr:data-id='data:post.id' itemscope='itemscope' itemtype='https://schema.org/Article'>
+
+        <div aria-label='Reading controls' class='nv-rtoolbar' role='toolbar'>
+          <button id='nvFontDec' title='Smaller font' type='button'>A-</button>
+          <button id='nvFontInc' title='Larger font' type='button'>A+</button>
+          <button id='nvFontToggle' title='Switch font (serif/sans)' type='button'>Aa</button>
+          <button id='nvFocus' title='Focus mode' type='button'>Focus</button>
+          <button id='nvBookmark' title='Bookmark this chapter' type='button'>&#9734; Bookmark</button>
+          <span class='grow'/>
+          <button id='nvTocBtn2' title='Chapters' type='button'>List</button>
+        </div>
+
+        <h1 class='nv-h1' itemprop='headline'><data:post.title/></h1>
+        <div class='nv-reader-meta'>
+          <span expr:content='data:post.date.iso8601' itemprop='datePublished'><data:post.date/></span>
+        </div>
+
+        <div class='nv-ad nv-ad-above' data-ad-slot='above-title'/>
+
+        <div class='nv-pn nv-pn-top' id='nvPnTop'>
+          <span class='nv-pn-disabled'><div><div class='label'>&#8592; Prev</div><div class='name'>Loading&#8230;</div></div></span>
+          <span class='nv-pn-disabled next'><div><div class='label'>Next &#8594;</div><div class='name'>Loading&#8230;</div></div></span>
+        </div>
+
+        <div class='nv-article' id='nvArticle' itemprop='articleBody'>
+          <data:post.body/>
+        </div>
+
+        <div class='nv-ad nv-ad-below' data-ad-slot='below-article'/>
+
+        <div class='nv-pn nv-pn-bottom' id='nvPnBottom'>
+          <span class='nv-pn-disabled'><div><div class='label'>&#8592; Prev</div><div class='name'>Loading&#8230;</div></div></span>
+          <span class='nv-pn-disabled next'><div><div class='label'>Next &#8594;</div><div class='name'>Loading&#8230;</div></div></span>
+        </div>
+
+        <!-- Hidden hints for the navigator script -->
+        <script id='nvPostMeta' type='application/json'>{
+          &quot;title&quot;: &quot;<data:post.title.jsonEscaped/>&quot;,
+          &quot;url&quot;: &quot;<data:blog.canonicalUrl/>&quot;,
+          &quot;labels&quot;: [<b:loop index='i' values='data:post.labels' var='lbl'><b:if cond='data:i &gt; 0'>,</b:if>&quot;<data:lbl.name.jsonEscaped/>&quot;</b:loop>],
+          &quot;feedRoot&quot;: &quot;<data:blog.canonicalHomepageUrl/>&quot;
+        }</script>
+      </article>
+    </b:loop>
+
+    <!-- Sticky bottom nav (mobile) -->
+    <nav aria-label='Chapter navigation' class='nv-bottom' id='nvBottom'>
+      <a aria-disabled='true' id='nvBPrev' rel='prev'>&#8592; Prev</a>
+      <a aria-label='Back to novel' id='nvBNovel'>Index</a>
+      <a aria-disabled='true' id='nvBNext' rel='next'>Next &#8594;</a>
+    </nav>
+  </b:includable>
+    <b:includable id='post' var='post'><data:post.body/></b:includable>
+    <b:includable id='postBody' var='post'>
+  <!-- If metaDescription is empty, use the post body as the schema.org description too, for G+/FB snippeting. -->
+  <div class='post-body entry-content float-container' expr:id='&quot;post-body-&quot; + data:post.id'>
+    <data:post.body/>
+  </div>
+</b:includable>
+    <b:includable id='postBodySnippet' var='post'>
+  <b:include data='post' name='postBody'/>
+</b:includable>
+    <b:includable id='postCommentsAndAd' var='post'>
+  <article class='post-outer-container'>
+    <!-- Post title and body -->
+    <div class='post-outer'>
+      <b:include data='post' name='post'/>
+    </div>
+
+    <!-- Comments -->
+    <b:include cond='data:view.isSingleItem' data='post' name='commentPicker'/>
+
+    <!-- Show ad inside post container, after comments, if single item. -->
+    <b:include cond='data:view.isSingleItem and data:post.includeAd' data='post' name='inlineAd'/>
+  </article>
+
+  <!-- Show ad outside post container (between posts) for feed pages. -->
+  <b:include cond='data:view.isMultipleItems and data:post.includeAd' data='post' name='inlineAd'/>
+</b:includable>
+    <b:includable id='postCommentsLink'>
+  <b:if cond='data:view.isMultipleItems'>
+    <span class='byline post-comment-link container'>
+      <b:include cond='data:post.commentSource != 1' name='commentsLink'/>
+    </span>
+  </b:if>
+</b:includable>
+    <b:includable id='postFooter' var='post'>
+  <div class='post-footer'>
+    <b:include name='footerBylines'/>
+    <b:include data='post' name='postFooterAuthorProfile'/>
+  </div>
+</b:includable>
+    <b:includable id='postFooterAuthorProfile' var='post'>
+  <b:if cond='data:post.author.aboutMe and data:view.isPost'>
+    <div class='author-profile'>
+      <b:if cond='data:post.author.authorPhoto.url'>
+        <img class='author-image' expr:src='data:post.author.authorPhoto.url' width='50px'/>
+        <div class='author-about'>
+          <b:include data='post' name='aboutPostAuthor'/>
+        </div>
+      <b:else/>
+        <b:include data='post' name='aboutPostAuthor'/>
+      </b:if>
+    </div>
+  </b:if>
+</b:includable>
+    <b:includable id='postHeader' var='post'>
+  <b:include name='headerByline'/>
+</b:includable>
+    <b:includable id='postMeta' var='post'>
+  <b:include data='post' name='postMetadataJSON'/>
+</b:includable>
+    <b:includable id='postPagination'>
+  <div class='blog-pager container' id='blog-pager'>
+    <b:include cond='data:newerPageUrl' name='previousPageLink'/>
+    <b:include cond='data:olderPageUrl' name='nextPageLink'/>
+    <b:include cond='data:view.url != data:blog.homepageUrl' name='homePageLink'/>
+  </div>
+</b:includable>
+    <b:includable id='postQuickEdit' var='post'/>
+    <b:includable id='postTitle' var='post'>
+  <a expr:name='data:post.id'/>
+  <b:if cond='data:post.title != &quot;&quot;'>
+    <h3 class='post-title entry-title'>
+      <b:if cond='data:post.link or (data:post.url and data:view.url != data:post.url)'>
+        <a expr:href='data:post.link ?: data:post.url'><data:post.title/></a>
+      <b:else/>
+        <data:post.title/>
+      </b:if>
+    </h3>
+  </b:if>
+</b:includable>
+    <b:includable id='previousPageLink'>
+  <a class='blog-pager-newer-link' expr:href='data:newerPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-newer-link&quot;' expr:title='data:messages.newerPosts'>
+    <data:messages.newerPosts/>
+  </a>
+</b:includable>
+    <b:includable id='shareButtons' var='post'/>
+    <b:includable id='threadedCommentForm' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <h4 id='comment-post-message'><data:messages.postAComment/></h4>
+    <b:if cond='data:this.messages.blogComment != &quot;&quot;'>
+      <p><data:this.messages.blogComment/></p>
+    </b:if>
+    <b:include data='post' name='commentFormIframeSrc'/>
+    <iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight ?: &quot;90px&quot;' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+  </div>
+</b:includable>
+    <b:includable id='threadedCommentJs' var='post'>
+  <script async='async' expr:src='data:post.commentSrc' type='text/javascript'/>
+  <b:template-script inline='true' name='threaded_comments'/>
+  <script type='text/javascript'>
+    blogger.widgets.blog.initThreadedComments(
+        <data:post.commentJso/>,
+        <data:post.commentMsgs/>,
+        <data:post.commentConfig/>);
+  </script>
+</b:includable>
+    <b:includable id='threadedComments' var='post'>
+  <section class='comments threaded' expr:data-embed='data:post.embedCommentForm' expr:data-num-comments='data:post.numberOfComments' id='comments'>
+    <a name='comments'/>
+
+    <b:include name='commentsTitle'/>
+
+    <div class='comments-content'>
+      <b:if cond='data:post.embedCommentForm'>
+        <b:include data='post' name='threadedCommentJs'/>
+      </b:if>
+      <div id='comment-holder'>
+         <data:post.commentHtml/>
+      </div>
+    </div>
+
+    <p class='comment-footer'>
+      <b:if cond='data:post.allowNewComments'>
+        <b:include data='post' name='threadedCommentForm'/>
+      <b:else/>
+        <data:post.noNewCommentsText/>
+      </b:if>
+      <b:if cond='data:post.showManageComments'>
+        <b:include data='post' name='manageComments'/>
+      </b:if>
+    </p>
+
+    <b:if cond='data:showCmtPopup'>
+      <div id='comment-popup'>
+        <iframe allowtransparency='allowtransparency' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no'>
+        </iframe>
+      </div>
+    </b:if>
+  </section>
+</b:includable>
+    <b:includable id='tooltipCss'>
+  <!-- LINT.IfChange -->
+  <style>
+    .post-body a.b-tooltip-container {
+      position: relative;
+      display: inline-block;
+    }
+
+    .post-body a.b-tooltip-container .b-tooltip {
+      display: block !important;
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translate(-20%, 1px);
+      visibility: hidden;
+      opacity: 0;
+      z-index: 1;
+      transition: opacity 0.2s ease-in-out;
+    }
+
+    .post-body a.b-tooltip-container .b-tooltip iframe {
+      width: 200px;
+      height: 198px;
+      max-width: none;
+      border: none;
+      border-radius: 20px;
+      box-shadow: 1px 1px 3px 1px rgba(0, 0, 0, 0.2);
+    }
+
+    @media (hover: hover) {
+      .post-body a.b-tooltip-container:hover .b-tooltip {
+        visibility: visible;
+        opacity: 1;
+      }
+    }
+  </style>
+  <!-- LINT.ThenChange(//depot/google3/java/com/google/blogger/b2/layouts/widgets/v2-style.css) -->
+</b:includable>
+  </b:widget>
+  <b:widget id='HTML421' locked='false' title='Widget HTML #2 (homepage)' type='HTML' version='2' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'/>
+    </b:widget-settings>
+    <b:includable id='main'>
+        <b:if cond='data:view.isHomepage'>
+            <b:if cond='data:content != &quot;&quot;'>
+                <div class='widget-content'>
+                    <data:content/>
+                </div>
+            </b:if>
+        </b:if>
+        </b:includable>
+  </b:widget>
+  <b:widget id='ReportAbuse1' locked='false' title='' type='ReportAbuse' visible='false'>
+    <b:includable id='main'>
+  <b:include name='reportAbuse'/>
+</b:includable>
+  </b:widget>
+  <b:widget id='FeaturedPost1' locked='false' title='' type='FeaturedPost' version='2' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='showSnippet'>true</b:widget-setting>
+      <b:widget-setting name='showPostTitle'>true</b:widget-setting>
+      <b:widget-setting name='postId'>1700546460712558808</b:widget-setting>
+      <b:widget-setting name='showFirstImage'>true</b:widget-setting>
+      <b:widget-setting name='useMostRecentPost'>false</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main' var='this'>
+        <b:if cond='data:view.isHomepage'>
+            <div class='featured-outer'>
+                <b:if cond='data:title != &quot;&quot;'>
+                    <h2 class='title'><data:title/></h2>
+                </b:if>
+                <div class='post-summary'>
+                    <b:loop values='data:posts' var='post'>
+                        <b:include name='featuredImage'/>
+                        <div class='featured-info'>
+                            <b:class cond='not data:postDisplay.showFeaturedImage' name='no-featured-img'/>
+                            <b:include name='featuredTitle'/>
+                            <b:include name='featuredSnippet'/>
+                            <b:include name='featuredReadmore'/>
+                        </div>
+                    </b:loop>
+                </div>
+            </div>
+        </b:if>
+    </b:includable>
+    <b:includable id='blogThisShare'>
+  <b:with value='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=270,width=475\&quot;); return false;&quot;' var='onclick'>
+    <b:include name='platformShare'/>
+  </b:with>
+</b:includable>
+    <b:includable id='bylineByName' var='byline'>
+  <b:switch var='data:byline.name'>
+  <b:case value='share'/>
+    <b:include cond='data:post.shareUrl' name='postShareButtons'/>
+  <b:case value='comments'/>
+    <b:include cond='data:post.allowComments' name='postCommentsLink'/>
+  <b:case value='location'/>
+    <b:include cond='data:post.location' name='postLocation'/>
+  <b:case value='timestamp'/>
+    <b:include cond='not data:view.isPage' name='postTimestamp'/>
+  <b:case value='author'/>
+    <b:include name='postAuthor'/>
+  <b:case value='labels'/>
+    <b:include cond='data:post.labels' name='postLabels'/>
+  <b:case value='icons'/>
+    <b:include cond='data:post.emailPostUrl' name='emailPostIcon'/>
+  </b:switch>
+</b:includable>
+    <b:includable id='bylineRegion' var='regionItems'>
+  <b:loop values='data:regionItems' var='byline'>
+    <b:include data='byline' name='bylineByName'/>
+  </b:loop>
+</b:includable>
+    <b:includable id='commentsLink'>
+  <a class='comment-link' expr:href='data:post.commentsUrl' expr:onclick='data:post.commentsUrlOnclick'>
+    <b:if cond='data:post.numberOfComments &gt; 0'>
+      <b:message name='messages.numberOfComments'>
+        <b:param expr:value='data:post.numberOfComments' name='numComments'/>
+      </b:message>
+    <b:else/>
+      <data:messages.postAComment/>
+    </b:if>
+  </a>
+</b:includable>
+    <b:includable id='commentsLinkIframe'>
+  <!-- G+ comments, no longer available. The includable is retained for backwards-compatibility. -->
+</b:includable>
+    <b:includable id='emailPostIcon'>
+  <span class='byline post-icons'>
+    <!-- email post links -->
+    <span class='item-action'>
+      <a expr:href='data:post.emailPostUrl' expr:title='data:messages.emailPost'>
+        <b:include data='{ iconClass: &quot;touch-icon sharing-icon&quot; }' name='emailIcon'/>
+      </a>
+    </span>
+  </span>
+</b:includable>
+    <b:includable id='facebookShare'>
+  <b:with value='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=430,width=640\&quot;); return false;&quot;' var='onclick'>
+    <b:include name='platformShare'/>
+  </b:with>
+</b:includable>
+    <b:includable id='featuredImage'>
+        <b:if cond='data:postDisplay.showFeaturedImage'>
+            <div class='featured-img'>
+                <div class='featured-img-bg'>
+                    <b:class cond='data:post.featuredImage.isYoutube' name='is-video'/>
+                    <b:if cond='data:post.featuredImage'>
+                        <b:if cond='data:post.featuredImage.isYoutube'>
+                            <a expr:href='data:post.link ?: data:post.url'>
+                                <img class='image lazyload' expr:alt='data:post.title ? data:post.title : data:messages.image' expr:data-src='data:post.featuredImage.youtubeMaxResDefaultUrl.isResizable ? resizeImage(data:post.featuredImage.youtubeMaxResDefaultUrl, 400, &quot;1:1&quot;) : data:post.featuredImage.youtubeMaxResDefaultUrl' expr:srcset='resizeImage(data:post.featuredImage.youtubeMaxResDefaultUrl, 400, &quot;1:1&quot;) + &quot; 1x, &quot; + resizeImage(data:post.featuredImage.youtubeMaxResDefaultUrl, 800, &quot;1:1&quot;) + &quot; 2x&quot;' height='400' src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAD2AAAA9gBbkdjNQAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAANSURBVAiZY2BgYGAEAAAGAAKHf+MhAAAAAElFTkSuQmCC' width='400'/>
+                                <div class='lazy-loading'/>
+                            </a>
+                        <b:else/>
+                            <a expr:href='data:post.link ?: data:post.url'>
+                                <img class='image lazyload' expr:alt='data:post.title ? data:post.title : data:messages.image' expr:data-src='data:post.featuredImage.isResizable ? resizeImage(data:post.featuredImage, 400, &quot;1:1&quot;) : data:post.featuredImage' expr:srcset='resizeImage(data:post.featuredImage, 400, &quot;1:1&quot;) + &quot; 1x, &quot; + resizeImage(data:post.featuredImage, 800, &quot;1:1&quot;) + &quot; 2x&quot;' height='400' src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAD2AAAA9gBbkdjNQAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAANSURBVAiZY2BgYGAEAAAGAAKHf+MhAAAAAElFTkSuQmCC' width='400'/>
+                                <div class='lazy-loading'/>
+          
+                            </a>
+                        </b:if>
+                    <b:else/>
+                        <a expr:href='data:post.url'>
+                            <img class='image lazyload' data-src='//1.bp.blogspot.com/-sLMytth04W8/XtoBMx9lUjI/AAAAAAAAHmM/zK-toM5XTacePvBHnpIO_tfzjg63BD3ZgCK4BGAsYHg/w400-h400-n-k-no-nu/nomage%2B%25281%2529.png' expr:alt='data:post.title' expr:title='data:post.title' height='400' src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAJCAYAAAA7KqwyAAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAD6AAAA+gBtXtSawAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAAYSURBVCiRY0xISOBgoAAwUaJ51IBhYwAAuQABOsYCprwAAAAASUVORK5CYII=' srcset='//1.bp.blogspot.com/-sLMytth04W8/XtoBMx9lUjI/AAAAAAAAHmM/zK-toM5XTacePvBHnpIO_tfzjg63BD3ZgCK4BGAsYHg/w400-h400-n-k-no-nu/nomage%2B%25281%2529.png 1x, //1.bp.blogspot.com/-sLMytth04W8/XtoBMx9lUjI/AAAAAAAAHmM/zK-toM5XTacePvBHnpIO_tfzjg63BD3ZgCK4BGAsYHg/w800-h800-n-k-no-nu/nomage%2B%25281%2529.png 2x' width='400'/>
+                            <div class='lazy-loading'/>
+                        </a>
+                    </b:if>
+                        <b:if cond='data:postDisplay.showTitle and data:postDisplay.showFeaturedImage'>
+                    </b:if>
+                </div>
+            </div>
+        </b:if>
+    </b:includable>
+    <b:includable id='featuredReadmore'>
+        <p class='featured-more'><a expr:href='data:post.url'>Lihat Daftar <span class='screen-reader-text'><data:post.title/></span></a></p>
+    </b:includable>
+    <b:includable id='featuredSnippet'>
+        <b:if cond='data:postDisplay.showSnippet'>
+            <b:if cond='data:post.labels any (label =&gt; label.name in [&quot;Produk&quot;,&quot;Products&quot;,&quot;Jasa&quot;,&quot;Services&quot;])'>
+                <p class='featured-desc' expr:id='&quot;featured-desc-&quot; + data:post.id'>
+                    <b:eval expr='snippet(data:post.snippets.long, { length: 120 })'/>
+                </p>
+                <div class='js-featured-desc' expr:id='&quot;js-featured-desc-&quot; + data:post.id'>&lt;!--<b:eval expr='snippet(data:post.body, { length: 170, links: false, linebreaks: false })'/>--&gt;</div>
+            <b:else/>
+                <p class='featured-desc'>
+                    <b:eval expr='snippet(data:post.snippets.long, { length: 120 })'/>   
+                </p>
+            </b:if>
+        </b:if>
+    </b:includable>
+    <b:includable id='featuredTitle'>
+        <b:if cond='data:postDisplay.showTitle'>
+            <h2>
+                <a expr:href='data:post.link ?: data:post.url'>
+                    <b:eval expr='data:post.title ? data:post.title : data:messages.noTitle'/>
+                </a>
+            </h2>
+        </b:if>
+    </b:includable>
+    <b:includable id='footerBylines'>
+  <b:if cond='data:widgets.Blog.first.footerBylines'>
+    <b:loop index='i' values='data:widgets.Blog.first.footerBylines' var='region'>
+      <b:if cond='not data:region.items.empty'>
+        <div expr:class='&quot;post-footer-line post-footer-line-&quot; + (data:i + 1)'>
+          <b:with value='&quot;footer-&quot; + (data:i + 1)' var='regionName'>
+            <b:include data='region.items' name='bylineRegion'/>
+          </b:with>
+        </div>
+      </b:if>
+    </b:loop>
+  </b:if>
+</b:includable>
+    <b:includable id='googlePlusShare'>
+</b:includable>
+    <b:includable id='headerByline'>
+  <b:if cond='data:widgets.Blog.first.headerByline'>
+    <div class='post-header'>
+      <div class='post-header-line-1'>
+        <b:with value='&quot;header-1&quot;' var='regionName'>
+          <b:include data='data:widgets.Blog.first.headerByline.items' name='bylineRegion'/>
+        </b:with>
+      </div>
+    </div>
+  </b:if>
+</b:includable>
+    <b:includable id='linkShare'>
+  <b:with value='&quot;window.prompt(\&quot;Copy to clipboard: Ctrl+C, Enter\&quot;, \&quot;&quot; + data:originalUrl + &quot;\&quot;); return false;&quot;' var='onclick'>
+    <b:include name='platformShare'/>
+  </b:with>
+</b:includable>
+    <b:includable id='otherSharingButton'>
+  <span class='sharing-platform-button sharing-element-other' expr:aria-label='data:messages.shareToOtherApps.escaped' expr:data-url='data:originalUrl' expr:title='data:messages.shareToOtherApps.escaped' role='menuitem' tabindex='-1'>
+    <b:with value='{key: &quot;sharingOther&quot;}' var='platform'>
+      <b:include name='sharingPlatformIcon'/>
+    </b:with>
+    <span class='platform-sharing-text'><data:messages.shareOtherApps.escaped/></span>
+  </span>
+</b:includable>
+    <b:includable id='platformShare'>
+  <a expr:class='&quot;goog-inline-block sharing-&quot; + data:platform.key' expr:data-url='data:originalUrl' expr:href='data:shareUrl + &quot;&amp;target=&quot; + data:platform.target' expr:onclick='data:onclick ? data:onclick : &quot;&quot;' expr:title='data:platform.shareMessage' target='_blank'>
+    <span class='share-button-link-text'>
+      <data:platform.shareMessage/>
+    </span>
+  </a>
+</b:includable>
+    <b:includable id='postAuthor'>
+  <span class='byline post-author vcard'>
+    <span class='post-author-label'>
+      <data:byline.label/>
+    </span>
+    <span class='fn'>
+      <b:if cond='data:post.author.profileUrl'>
+        <meta expr:content='data:post.author.profileUrl'/>
+        <a class='g-profile' expr:href='data:post.author.profileUrl' rel='author' title='author profile'>
+          <span><data:post.author.name/></span>
+        </a>
+      <b:else/>
+        <span><data:post.author.name/></span>
+      </b:if>
+    </span>
+  </span>
+</b:includable>
+    <b:includable id='postCommentsLink'>
+  <span class='byline post-comment-link container'>
+    <b:include cond='data:post.commentSource != 1' name='commentsLink'/>
+  </span>
+</b:includable>
+    <b:includable id='postJumpLink' var='post'>
+  <div class='jump-link flat-button'>
+    <a expr:href='data:post.url fragment &quot;more&quot;' expr:title='data:post.title'>
+      <b:eval expr='data:blog.jumpLinkMessage'/>
+    </a>
+  </div>
+</b:includable>
+    <b:includable id='postLabels'>
+  <span class='byline post-labels'>
+    <span class='byline-label'><data:byline.label/></span>
+    <b:loop index='i' values='data:post.labels' var='label'>
+      <a expr:href='data:label.url' rel='tag'>
+        <data:label.name/>
+      </a>
+    </b:loop>
+  </span>
+</b:includable>
+    <b:includable id='postLocation'>
+  <span class='byline post-location'>
+    <data:byline.label/>
+    <a expr:href='data:post.location.mapsUrl' target='_blank'><data:post.location.name/></a>
+  </span>
+</b:includable>
+    <b:includable id='postReactions'>
+  <!-- Reaction feature no longer available. The includable is retained for backwards-compatibility. -->
+</b:includable>
+    <b:includable id='postShareButtons'>
+  <div class='byline post-share-buttons goog-inline-block'>
+    <b:with value='data:sharingId ?: ((data:widget.instanceId ?: &quot;sharing&quot;) + &quot;-&quot; + (data:regionName ?: &quot;byline&quot;) + &quot;-&quot; + data:post.id)' var='sharingId'>
+      <!-- Note: 'sharingButtons' includable is from the default Sharing widget markup. -->
+      <b:include data='{                                                sharingId: data:sharingId,                                                originalUrl: data:post.url,                                                platforms: data:this.sharing.platforms,                                                shareUrl: data:post.shareUrl,                                                shareTitle: data:post.title,                                              }' name='sharingButtons'/>
+    </b:with>
+  </div>
+</b:includable>
+    <b:includable id='postTimestamp'>
+  <span class='byline post-timestamp'>
+    <data:byline.label/>
+    <b:if cond='data:post.url'>
+      <meta expr:content='data:post.url.canonical'/>
+      <a class='timestamp-link' expr:href='data:post.url' rel='bookmark' title='permanent link'>
+        <time class='published' expr:datetime='data:post.date.iso8601' expr:title='data:post.date.iso8601'>
+          <data:post.date/>
+        </time>
+      </a>
+    </b:if>
+  </span>
+</b:includable>
+    <b:includable id='sharingButton'>
+  <span expr:aria-label='data:platform.shareMessage' expr:class='&quot;sharing-platform-button sharing-element-&quot; + data:platform.key' expr:data-href='data:shareUrl + &quot;&amp;target=&quot; + data:platform.target' expr:data-url='data:originalUrl' expr:title='data:platform.shareMessage' role='menuitem' tabindex='-1'>
+    <b:include name='sharingPlatformIcon'/>
+    <span class='platform-sharing-text'><data:platform.name/></span>
+  </span>
+</b:includable>
+    <b:includable id='sharingButtonContent'>
+  <div class='flat-icon-button ripple'>
+    <b:include name='shareIcon'/>
+  </div>
+</b:includable>
+    <b:includable id='sharingButtons'>
+  <div class='sharing' expr:aria-owns='&quot;sharing-popup-&quot; + data:sharingId' expr:data-title='data:shareTitle'>
+    <button class='sharing-button touch-icon-button' expr:aria-controls='&quot;sharing-popup-&quot; + data:sharingId' expr:aria-label='data:messages.share.escaped' expr:id='&quot;sharing-button-&quot; + data:sharingId' role='button'>
+      <b:include name='sharingButtonContent'/>
+    </button>
+    <b:include name='sharingButtonsMenu'/>
+  </div>
+</b:includable>
+    <b:includable id='sharingButtonsMenu'>
+  <div class='share-buttons-container'>
+    <ul aria-hidden='true' class='share-buttons hidden' expr:aria-label='data:messages.share.escaped' expr:id='&quot;sharing-popup-&quot; + data:sharingId' role='menu'>
+      <b:loop values='(data:platforms ?: data:blog.sharing.platforms) filter (p =&gt; p.key not in {&quot;blogThis&quot;})' var='platform'>
+        <li>
+          <b:include name='sharingButton'/>
+        </li>
+      </b:loop>
+      <li aria-hidden='true' class='hidden'>
+        <b:include name='otherSharingButton'/>
+      </li>
+    </ul>
+  </div>
+</b:includable>
+    <b:includable id='sharingPlatformIcon'>
+  <b:include data='{ iconClass: (&quot;touch-icon sharing-&quot; + data:platform.key) }' expr:name='data:platform.key + &quot;Icon&quot;'/>
+</b:includable>
+    <b:includable id='snippetedPostByline'>
+  <b:with value='(data:widgets first (w =&gt; w.type == &quot;Blog&quot;)).allBylineItems' var='blogBylines'>
+    <div class='item-byline'>
+      <b:with value='data:blogBylines first (i =&gt; i.name == &quot;author&quot;)' var='byline'>
+        <b:include cond='data:byline and data:this.postDisplay.showAuthor' data='post' name='postAuthor'/>
+      </b:with>
+      <b:with value='data:blogBylines first (i =&gt; i.name == &quot;timestamp&quot;)' var='byline'>
+        <b:include cond='data:byline and data:this.postDisplay.showDate' data='post' name='postTimestamp'/>
+      </b:with>
+    </div>
+  </b:with>
+</b:includable>
+    <b:includable id='snippetedPostContent'>
+  <div class='post-content'>
+    <b:include cond='data:this.postDisplay.showTitle' name='snippetedPostTitle'/>
+    <b:include cond='data:this.postDisplay.showDate or data:this.postDisplay.showAuthor' name='snippetedPostByline'/>
+    <b:include cond='data:this.postDisplay.showSnippet' data='post' name='postSnippet'/>
+    <b:include cond='data:this.postDisplay.showFeaturedImage and data:post.featuredImage' name='snippetedPostThumbnail'/>
+  </div>
+</b:includable>
+    <b:includable id='snippetedPostThumbnail'>
+  <div class='item-thumbnail'>
+    <a expr:href='data:post.url'>
+      <b:include data='{                         image: data:post.featuredImage,                         imageSizes: [72, 144],                         imageRatio: &quot;1:1&quot;,                         sourceSizes: &quot;72px&quot;                        }' name='responsiveImage'/>
+    </a>
+  </div>
+</b:includable>
+    <b:includable id='snippetedPostTitle'>
+  <b:if cond='data:post.title != &quot;&quot;'>
+    <h3 class='post-title'><a expr:href='data:post.url'><data:post.title/></a></h3>
+  </b:if>
+</b:includable>
+    <b:includable id='snippetedPosts'>
+  <div role='feed'>
+    <!-- Don't render the post that we're currently already looking at. -->
+    <b:loop values='data:posts filter (p =&gt; p.id != data:view.postId)' var='post'>
+      <article class='post' role='article'>
+        <b:include name='snippetedPostContent'/>
+      </article>
+    </b:loop>
+  </div>
+</b:includable>
+  </b:widget>
+  <b:widget id='BlogSearch1' locked='false' title='Search This Blog' type='BlogSearch' visible='false'>
+    <b:includable id='main'>
+  <b:include name='widget-title'/>
+  <b:include name='content'/>
+</b:includable>
+    <b:includable id='content'>
+  <div class='widget-content' role='search'>
+    <b:include name='searchForm'/>
+  </div>
+</b:includable>
+    <b:includable id='searchForm'>
+  <form expr:action='data:blog.searchUrl'>
+    <b:attr cond='not data:view.isPreview' name='target' value='_top'/>
+    <b:include name='urlParamsAsFormInput'/>
+    <div class='search-input'>
+      <input autocomplete='off' expr:aria-label='data:messages.searchThisBlog' expr:placeholder='data:messages.searchThisBlog' expr:value='data:view.isSearch ? data:view.search.query.escaped : &quot;&quot;' name='q'/>
+    </div>
+    <b:include name='searchSubmit'/>
+  </form>
+</b:includable>
+    <b:includable id='searchSubmit'>
+  <input class='search-action' expr:value='data:messages.search.escaped' type='submit'/>
+</b:includable>
+  </b:widget>
+  <b:widget id='BlogArchive1' locked='false' title='' type='BlogArchive' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='showStyle'>FLAT</b:widget-setting>
+      <b:widget-setting name='yearPattern'>yyyy</b:widget-setting>
+      <b:widget-setting name='showWeekEnd'>true</b:widget-setting>
+      <b:widget-setting name='monthPattern'>MMMM yyyy</b:widget-setting>
+      <b:widget-setting name='dayPattern'>MMM dd</b:widget-setting>
+      <b:widget-setting name='weekPattern'>MM/dd</b:widget-setting>
+      <b:widget-setting name='chronological'>false</b:widget-setting>
+      <b:widget-setting name='showPosts'>false</b:widget-setting>
+      <b:widget-setting name='frequency'>DAILY</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main' var='this'>
+        <b:if cond='data:title'>
+            <div class='normalwidget-title'>
+                <h2 class='title'><data:title/></h2>
+            </div>
+        </b:if>
+        <b:include name='content'/>
+    </b:includable>
+    <b:includable id='content'>
+        <div class='widget-content'>
+            <div id='ArchiveList'>
+                <div expr:id='data:widget.instanceId + &quot;_ArchiveList&quot;'>
+                    <b:include cond='data:this.style == &quot;HIERARCHY&quot;' name='hierarchy'/>
+                    <b:include cond='data:this.style in {&quot;FLAT&quot;}' name='flat'/>
+                    <b:include cond='data:this.style in {&quot;MENU&quot;}' name='dropdown'/>
+                </div>
+            </div>
+        </div>
+    </b:includable>
+    <b:includable id='dropdown'>
+        <div class='archive-dropdown'>
+            <select aria-label='archive' onChange='window.location.href=this.value'>
+                <b:loop values='data:data' var='i'>
+                    <option expr:value='data:i.url'>
+                            <data:i.name/> <span class='post-count'>(<data:i.post-count/>)</span>
+                    </option>
+                </b:loop>
+            </select>
+        </div>
+    </b:includable>
+    <b:includable id='flat'>
+        <div class='archive-flat'>
+            <ul>
+                <b:loop values='data:data' var='i'>
+                    <li class='archivedate'>
+                        <a expr:href='data:i.url'>
+                            <data:i.name/> <span class='post-count'>(<data:i.post-count/>)</span>
+                        </a>
+                    </li>
+                </b:loop>
+            </ul>
+        </div>
+    </b:includable>
+    <b:includable id='hierarchy'>
+        <div class='archive-hierarchy'>
+            <b:include data='data' name='interval'/>
+        </div>
+    </b:includable>
+    <b:includable id='interval' var='intervals'>
+        <ul class='hierarchy'>
+            <b:loop values='data:intervals' var='interval'>
+                <li class='archivedate'>
+                    <div class='hierarchy-title'>
+                        <a class='post-count-link' expr:href='data:interval.url'>
+                            <data:interval.name/>
+                            <span class='post-count'>(<data:interval.post-count/>)</span>
+                        </a>
+                    </div>
+                    <div class='hierarchy-content'>
+                        <b:include cond='data:interval.data' data='interval.data' name='interval'/>
+                        <b:include cond='data:interval.posts' data='interval.posts' name='posts'/>
+                    </div>
+                </li>
+            </b:loop>
+        </ul>
+    </b:includable>
+    <b:includable id='posts' var='posts'>
+        <ul class='posts hierarchy'>
+            <b:loop values='data:posts' var='post'>
+                <li>
+                    <a expr:href='data:post.url'><data:post.title/></a>
+                </li>
+            </b:loop>
+        </ul>
+    </b:includable>
+  </b:widget>
+  <b:widget id='HTML10' locked='false' title='Kode Iklan Tengah 1' type='HTML' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'/>
+    </b:widget-settings>
+    <b:includable id='main'>
+        <b:if cond='data:content'>
+            <b:if cond='data:title'>
+                <div class='normalwidget-title html'>
+                    <h2 class='title'><data:title/></h2>
+                </div>
+            </b:if>
+            <div class='widget-content'>
+                <data:content/>
+            </div>
+        </b:if>
+    </b:includable>
+  </b:widget>
+  <b:widget id='HTML11' locked='false' title='Kode Iklan Tengah 2' type='HTML' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'/>
+    </b:widget-settings>
+    <b:includable id='main'>
+        <b:if cond='data:content'>
+            <b:if cond='data:title'>
+                <div class='normalwidget-title html'>
+                    <h2 class='title'><data:title/></h2>
+                </div>
+            </b:if>
+            <div class='widget-content'>
+                <data:content/>
+            </div>
+        </b:if>
+    </b:includable>
+  </b:widget>
+  <b:widget id='HTML939' locked='false' title='Kode Iklan Matched Content' type='HTML' version='2' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'/>
+    </b:widget-settings>
+    <b:includable id='main'>
+                <div class='widget-content kode-matched-content'>
+                    <data:content/>
+                </div>
+            </b:includable>
+  </b:widget>
+  <b:widget id='HTML12' locked='false' title='Kode Iklan Bawah' type='HTML' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'/>
+    </b:widget-settings>
+    <b:includable id='main'>
+        <b:if cond='data:content'>
+            <b:if cond='data:title'>
+                <div class='normalwidget-title html'>
+                    <h2 class='title'><data:title/></h2>
+                </div>
+            </b:if>
+            <div class='widget-content'>
+                <data:content/>
+            </div>
+        </b:if>
+    </b:includable>
+  </b:widget>
+  <b:widget id='HTML13' locked='false' title='Kode Iklan Matched Content' type='HTML' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'/>
+    </b:widget-settings>
+    <b:includable id='main'>
+        <b:if cond='data:content'>
+            <b:if cond='data:title'>
+                <div class='normalwidget-title html'>
+                    <h2 class='title'><data:title/></h2>
+                </div>
+            </b:if>
+            <div class='widget-content'>
+                <data:content/>
+            </div>
+        </b:if>
+    </b:includable>
+  </b:widget>
+  <b:widget id='Image49' locked='false' title='Widget Banner (label jasa)' type='Image' visible='true'>
+    <b:includable id='main'>
+        <b:if cond='data:title'>
+            <div class='normalwidget-title'>
+                <h2 class='title'><data:title/></h2>
+            </div>
+        </b:if>
+        <b:include name='content'/>
+    </b:includable>
+    <b:includable id='content'>
+        <div class='widget-content'>
+            <b:tag cond='data:link' expr:href='data:link' name='a'>
+                <img class='lazyload' expr:alt='data:title' expr:data-src='data:sourceUrl' expr:height='data:height' expr:id='data:widget.instanceId + &quot;_img&quot;' expr:width='data:width' src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAABCAYAAAD9yd/wAAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAAPSURBVAiZY+zt7c1kwAIALtACEvr8z1AAAAAASUVORK5CYII='/>
+                <div class='lazy-loading'/>
+            </b:tag>
+            <br/>
+            <b:if cond='data:caption'>
+                <span class='caption'><data:caption/></span>
+            </b:if>
+        </div>
+    </b:includable>
+  </b:widget>
+  <b:widget id='HTML14' locked='false' title='Kode Iklan In-Feed (homepage)' type='HTML' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'/>
+    </b:widget-settings>
+    <b:includable id='main'>
+        <b:if cond='data:content'>
+            <b:if cond='data:title'>
+                <div class='normalwidget-title html'>
+                    <h2 class='title'><data:title/></h2>
+                </div>
+            </b:if>
+            <div class='widget-content'>
+                <data:content/>
+            </div>
+        </b:if>
+    </b:includable>
+  </b:widget>
+  <b:widget id='HTML15' locked='false' title='Widget HTML #3' type='HTML' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'/>
+    </b:widget-settings>
+    <b:includable id='main'>
+        <b:if cond='data:content'>
+            <b:if cond='data:title'>
+                <div class='normalwidget-title html'>
+                    <h2 class='title'><data:title/></h2>
+                </div>
+            </b:if>
+            <div class='widget-content'>
+                <data:content/>
+            </div>
+        </b:if>
+    </b:includable>
+  </b:widget>
+  <b:widget id='HTML16' locked='false' title='Teks Footer' type='HTML' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'/>
+    </b:widget-settings>
+    <b:includable id='main'>
+        <b:if cond='data:content'>
+            <b:if cond='data:title'>
+                <div class='normalwidget-title html'>
+                    <h2 class='title'><data:title/></h2>
+                </div>
+            </b:if>
+            <div class='widget-content'>
+                <data:content/>
+            </div>
+        </b:if>
+    </b:includable>
+  </b:widget>
+  <b:widget id='HTML17' locked='false' title='Custom JavaScript Footer' type='HTML' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'/>
+    </b:widget-settings>
+    <b:includable id='main'>
+        <b:if cond='data:content'>
+            <b:if cond='data:title'>
+                <div class='normalwidget-title html'>
+                    <h2 class='title'><data:title/></h2>
+                </div>
+            </b:if>
+            <div class='widget-content'>
+                <data:content/>
+            </div>
+        </b:if>
+    </b:includable>
+  </b:widget>
+  <b:widget id='HTML80' locked='false' title='Teks Footer' type='HTML' version='2' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'/>
+    </b:widget-settings>
+    <b:includable id='main'>
+                    <div class='footer-text'>
+                        <b:if cond='data:content == &quot;&quot;'>
+                            &#169; 2025 - <a expr:href='data:blog.canonicalHomepageUrl'><data:blog.title/></a>
+                        <b:else/>
+                            <data:content/>
+                        </b:if>
+                    </div>
+                </b:includable>
+  </b:widget>
+  <b:widget id='HTML82' locked='false' title='Custom CSS' type='HTML' version='2' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'>/* Hapus tombol Older Posts */
+.blog-pager,
+.blog-pager-older-link,
+.blog-pager-newer-link,
+a.blog-pager-older-link,
+a.blog-pager-newer-link,
+.pager,
+.pagination {
+  display: none !important;
+}</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+        <b:if cond='data:content != &quot;&quot;'>
+          <style>
+              <data:content/>
+          </style>
+        </b:if>
+      </b:includable>
+  </b:widget>
+  <b:widget id='HTML83' locked='false' title='Kode Iklan In-Feed (homepage)' type='HTML' version='2' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'/>
+    </b:widget-settings>
+    <b:includable id='main'>
+                <div class='widget-content kode-iklan-infeed'>
+                    <data:content/>
+                </div>
+            </b:includable>
+  </b:widget>
+  <b:widget id='HTML85' locked='false' title='Custom JavaScript Footer' type='HTML' version='2' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'/>
+    </b:widget-settings>
+    <b:includable id='main'>
+            <b:if cond='data:content != &quot;&quot;'>
+                <data:content/>
+            </b:if>
+        </b:includable>
+  </b:widget>
+  <b:widget id='Image45' locked='false' title='Widget Banner (label produk)' type='Image' visible='true'>
+    <b:includable id='main'>
+        <b:if cond='data:title'>
+            <div class='normalwidget-title'>
+                <h2 class='title'><data:title/></h2>
+            </div>
+        </b:if>
+        <b:include name='content'/>
+    </b:includable>
+    <b:includable id='content'>
+        <div class='widget-content'>
+            <b:tag cond='data:link' expr:href='data:link' name='a'>
+                <img class='lazyload' expr:alt='data:title' expr:data-src='data:sourceUrl' expr:height='data:height' expr:id='data:widget.instanceId + &quot;_img&quot;' expr:width='data:width' src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAABCAYAAAD9yd/wAAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAAPSURBVAiZY+zt7c1kwAIALtACEvr8z1AAAAAASUVORK5CYII='/>
+                <div class='lazy-loading'/>
+            </b:tag>
+            <br/>
+            <b:if cond='data:caption'>
+                <span class='caption'><data:caption/></span>
+            </b:if>
+        </div>
+    </b:includable>
+  </b:widget>
+  <b:widget id='Profile1' locked='false' title='About Me' type='Profile' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='showaboutme'>true</b:widget-setting>
+      <b:widget-setting name='showlocation'>false</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main' var='this'>
+        <b:if cond='data:title'>
+            <div class='normalwidget-title'>
+                <h2 class='title'><data:title/></h2>
+            </div>
+        </b:if>
+        <b:include name='content'/>
+    </b:includable>
+    <b:includable id='authorProfileImage'>
+        <b:if cond='data:authorPhoto.image.isResizable'>
+            <img class='lazyload profile-img' expr:alt='data:messages.myPhoto' expr:data-src='resizeImage(data:authorPhoto.image,100,&quot;1:1&quot;)' expr:height='data:authorPhoto.height' expr:width='data:authorPhoto.width' src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAD2AAAA9gBbkdjNQAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAANSURBVAiZY2BgYGAEAAAGAAKHf+MhAAAAAElFTkSuQmCC'/>
+            <div class='lazy-loading'/>
+        </b:if>
+    </b:includable>
+    <b:includable id='content'>
+        <b:if cond='data:team'>
+            <div class='widget-content team'>
+                <b:include name='teamProfile'/>
+            </div>
+        <b:else/>
+            <div class='widget-content individual'>
+                <b:include name='userProfile'/>
+            </div>
+        </b:if>
+    </b:includable>
+    <b:includable id='defaultProfileImage'>
+        <div class='default-avatar'/>
+    </b:includable>
+    <b:includable id='profileImage'>
+        <b:if cond='data:authorPhoto.image'>
+            <b:include name='authorProfileImage'/>
+        <b:else/>
+            <b:include name='defaultProfileImage'/>
+        </b:if>
+    </b:includable>
+    <b:includable id='teamProfile'>
+        <b:loop values='data:authors' var='author'>
+            <div class='team-member'>
+                <b:include data='author' name='teamProfileLink'/>
+            </div>
+        </b:loop>
+    </b:includable>
+    <b:includable id='teamProfileLink'>
+        <a class='profile-link g-profile' expr:href='data:userUrl' rel='nofollow'>
+            <div class='tema-profil-img-wrap'>
+                <b:include name='profileImage'/>
+            </div>
+            <span class='profile-name'><data:display-name/></span>
+        </a>
+    </b:includable>
+    <b:includable id='userGoogleProfile'>
+        <div class='g-follow' data-annotation='bubble' data-height='20' expr:data-href='data:userUrl'/>
+    </b:includable>
+    <b:includable id='userLocation'>
+        <div class='profile-data location'><svg viewBox='0 0 24 24'><path d='M12,11.5A2.5,2.5 0 0,1 9.5,9A2.5,2.5 0 0,1 12,6.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 12,11.5M12,2A7,7 0 0,0 5,9C5,14.25 12,22 12,22C12,22 19,14.25 19,9A7,7 0 0,0 12,2Z'/></svg> <data:location/></div>
+    </b:includable>
+    <b:includable id='userProfile'>
+        <b:include name='userProfileImage'/>
+        <b:include name='userProfileInfo'/>
+    </b:includable>
+    <b:includable id='userProfileData'>
+        <b:include name='userProfileLink'/>
+        <b:include cond='data:hasgoogleprofile' name='userGoogleProfile'/>
+    </b:includable>
+    <b:includable id='userProfileImage'>
+        <div class='profile-img-wrap'>
+            <a expr:href='data:userUrl' rel='nofollow'>
+                <b:include name='profileImage'/>
+            </a>
+        </div>
+    </b:includable>
+    <b:includable id='userProfileInfo'>
+        <div class='profile-info'>
+            <b:class cond='data:showlocation and data:location != &quot;&quot;' name='has-location'/>
+            <b:include name='userProfileData'/>
+            <b:include cond='data:showlocation and data:location != &quot;&quot;' name='userLocation'/>
+            <b:include cond='data:aboutme != &quot;&quot;' name='userProfileText'/>
+            <b:include name='viewProfileLink'/>
+        </div>
+    </b:includable>
+    <b:includable id='userProfileLink'>
+        <a class='profile-link-author g-profile' expr:href='data:userUrl' rel='author nofollow'>
+            <data:displayname/>
+        </a>
+    </b:includable>
+    <b:includable id='userProfileText'>
+        <div class='profile-textblock'>
+            <data:aboutme/>
+        </div>
+    </b:includable>
+    <b:includable id='viewProfileLink'>
+        <a class='profile-link' expr:href='data:userUrl' rel='author nofollow'>
+            <data:messages.viewMyCompleteProfile/>
+        </a>
+    </b:includable>
+  </b:widget>
+  <b:widget id='Navbar1' locked='false' title='Navbar' type='Navbar' version='2' visible='false'>
+    <b:includable id='main'>&lt;script type=&quot;text/javascript&quot;&gt;
+    function setAttributeOnload(object, attribute, val) {
+      if(window.addEventListener) {
+        window.addEventListener(&#39;load&#39;,
+          function(){ object[attribute] = val; }, false);
+      } else {
+        window.attachEvent(&#39;onload&#39;, function(){ object[attribute] = val; });
+      }
+    }
+  &lt;/script&gt;
+&lt;div id=&quot;navbar-iframe-container&quot;&gt;&lt;/div&gt;
+&lt;script type=&quot;text/javascript&quot; src=&quot;https://apis.google.com/js/platform.js&quot;&gt;&lt;/script&gt;
+&lt;script type=&quot;text/javascript&quot;&gt;
+      gapi.load(&quot;gapi.iframes:gapi.iframes.style.bubble&quot;, function() {
+        if (gapi.iframes &amp;&amp; gapi.iframes.getContext) {
+          gapi.iframes.getContext().openChild({
+              url: &#39;https://www.blogger.com/navbar/XXXXXXXXXXXXXXXXXXX?origin\x3dhttps://www.blogger.com&#39;,
+              where: document.getElementById(&quot;navbar-iframe-container&quot;),
+              id: &quot;navbar-iframe&quot;
+          });
+        }
+      });
+    &lt;/script&gt;&lt;script type=&quot;text/javascript&quot;&gt;
+(function() {
+var script = document.createElement(&#39;script&#39;);
+script.type = &#39;text/javascript&#39;;
+script.src = &#39;//pagead2.googlesyndication.com/pagead/js/google_top_exp.js&#39;;
+var head = document.getElementsByTagName(&#39;head&#39;)[0];
+if (head) {
+head.appendChild(script);
+}})();
+&lt;/script&gt;
+</b:includable>
+  </b:widget>
+  <b:widget id='HTML70' locked='false' title='Kode Pengaturan Template' type='HTML' version='2' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<script>
+linkMagzSetting = {
+	menuSticky : false,
+	relatedPosts : true,
+	jumlahRelatedPosts : "8",
+	relatedPostsThumb : true,
+	infiniteScrollNav : true,
+	tombolDarkmode : true,
+	scrollToTop : true,
+	fullwidthImage : true,
+	bacaJuga : false,
+	jumlahBacaJuga : "0",
+	judulBacaJuga : "Baca Juga",
+	judulTOC : "Daftar Isi",
+	tombolPesanWA : false,
+	judulPesanWA : "Chat WhatsApp",
+	nomorWA : "62XXXXXXXXX",
+	teksPesanWA : "Halo Admin, Saya Mau Pesan",
+};
+</script>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+        <data:content/>
+    </b:includable>
+  </b:widget>
+  <b:widget id='HTML71' locked='false' title='Kode Icon Media Sosial' type='HTML' version='2' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<a aria-label="facebook-icon" href="https://www.facebook.com/YOUR_FACEBOOK/"><span class="social-icon facebook-icon"><i></i></span></a>
+<a aria-label="twitter-icon" href="https://x.com/YOUR_TWITTER/"><span class="social-icon twitter-icon"><i></i></span></a>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+                <div class='widget-content'>
+                <data:content/>
+                </div>
+            </b:includable>
+  </b:widget>
+  <b:widget id='HTML72' locked='false' title='Kode Menu Navigasi' type='HTML' version='2' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<li><a href="https://www.example.com/p/daftar-novel.html">Novels</a></li>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+                
+                <div class='nav-outer nav-original'>
+                    
+                    <nav class='navmenu-content'>
+                        <ul>
+                            <li><a expr:href='data:blog.homepageUrl'><data:messages.home/></a></li>
+                            <data:content/>
+                        </ul>
+                    </nav>
+
+                    <div class='nav-secondary'>
+                        <b:include name='searchIcon'/>
+                        <b:include name='darkmodeSwitch'/>
+                    </div>
+<!--
+
+                    <button aria-label='menu' class='navmenu-button'>
+                        <span/>
+                        <span/>
+                        <span/>
+                    </button>
+-->
+                    
+                </div>
+                <b:include name='mobileMenuContainer'/>
+
+                </b:includable>
+  </b:widget>
+  <b:widget id='AdSense1' locked='false' title='' type='AdSense' version='2' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='style.bgcolor'>#ffffff</b:widget-setting>
+      <b:widget-setting name='style.textcolor'>#ffffff</b:widget-setting>
+      <b:widget-setting name='style.layout'>1x1</b:widget-setting>
+      <b:widget-setting name='style.bordercolor'>#ffffff</b:widget-setting>
+      <b:widget-setting name='style.urlcolor'>#ffffff</b:widget-setting>
+      <b:widget-setting name='style.linkcolor'>#ffffff</b:widget-setting>
+      <b:widget-setting name='style.unittype'>TextAndImage</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <div class='widget-content'>
+    <b:if cond='data:adCode'>
+      <data:adCode/>
+    <b:else/>
+      <b:include name='defaultAdUnit'/>
+    </b:if>
+  </div>
+</b:includable>
+    <b:includable id='defaultAdUnit'>
+  <ins class='adsbygoogle' data-ad-format='auto' expr:data-ad-client='data:adClientId ?: data:blog.adsenseClientId' expr:data-ad-host='data:blog.adsenseHostId' expr:style='data:style ?: &quot;display: block;&quot;'>
+    <b:attr cond='not data:blog.analytics4' expr:value='data:blog.analyticsAccountNumber' name='data-analytics-uacct'/>
+  </ins>
+  <script>
+   (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</b:includable>
+  </b:widget>
+  <b:widget id='HTML73' locked='false' title='Widget HTML #1' type='HTML' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'/>
+    </b:widget-settings>
+    <b:includable id='main'>
+        <b:if cond='data:content'>
+            <b:if cond='data:title'>
+                <div class='normalwidget-title html'>
+                    <h2 class='title'><data:title/></h2>
+                </div>
+            </b:if>
+            <div class='widget-content'>
+                <data:content/>
+            </div>
+        </b:if>
+    </b:includable>
+  </b:widget>
+  <b:widget id='AdSense2' locked='false' title='' type='AdSense' version='2' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='style.bgcolor'>#ffffff</b:widget-setting>
+      <b:widget-setting name='style.textcolor'>#ffffff</b:widget-setting>
+      <b:widget-setting name='style.layout'>1x1</b:widget-setting>
+      <b:widget-setting name='style.bordercolor'>#ffffff</b:widget-setting>
+      <b:widget-setting name='style.urlcolor'>#ffffff</b:widget-setting>
+      <b:widget-setting name='style.linkcolor'>#ffffff</b:widget-setting>
+      <b:widget-setting name='style.unittype'>TextAndImage</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <div class='widget-content'>
+    <b:if cond='data:adCode'>
+      <data:adCode/>
+    <b:else/>
+      <b:include name='defaultAdUnit'/>
+    </b:if>
+  </div>
+</b:includable>
+    <b:includable id='defaultAdUnit'>
+  <ins class='adsbygoogle' data-ad-format='auto' expr:data-ad-client='data:adClientId ?: data:blog.adsenseClientId' expr:data-ad-host='data:blog.adsenseHostId' expr:style='data:style ?: &quot;display: block;&quot;'>
+    <b:attr cond='not data:blog.analytics4' expr:value='data:blog.analyticsAccountNumber' name='data-analytics-uacct'/>
+  </ins>
+  <script>
+   (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</b:includable>
+  </b:widget>
+  <b:widget id='HTML74' locked='false' title='Widget HTML (label produk)' type='HTML' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'/>
+    </b:widget-settings>
+    <b:includable id='main'>
+        <b:if cond='data:content'>
+            <b:if cond='data:title'>
+                <div class='normalwidget-title html'>
+                    <h2 class='title'><data:title/></h2>
+                </div>
+            </b:if>
+            <div class='widget-content'>
+                <data:content/>
+            </div>
+        </b:if>
+    </b:includable>
+  </b:widget>
+  <b:widget id='Label1' locked='false' title='Labels' type='Label' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='sorting'>ALPHA</b:widget-setting>
+      <b:widget-setting name='display'>LIST</b:widget-setting>
+      <b:widget-setting name='selectedLabelsList'/>
+      <b:widget-setting name='showType'>ALL</b:widget-setting>
+      <b:widget-setting name='showFreqNumbers'>false</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main' var='this'>
+        <b:if cond='data:title'>
+            <div class='normalwidget-title'>
+                <h2 class='title'><data:title/></h2>
+            </div>
+        </b:if>
+        <b:include name='content'/>
+    </b:includable>
+    <b:includable id='cloud'>
+        <b:loop values='data:labels' var='label'>
+            <span class='label-size'>
+                <b:class expr:name='&quot;label-size-&quot; + data:label.cssSize'/>
+                <a class='label-name' expr:href='data:label.url + &quot;?&amp;max-results=6&quot;'>
+                    <data:label.name/>
+                    <b:if cond='data:this.showFreqNumbers'>
+                        <span class='label-count'>(<data:label.count/>)</span>
+                    </b:if>
+                </a>
+            </span>
+        </b:loop>
+    </b:includable>
+    <b:includable id='content'>
+        <div class='widget-content'>
+            <b:class expr:name='data:this.display + &quot;-label-widget-content&quot;'/>
+            <b:include cond='data:this.display == &quot;list&quot;' name='list'/>
+            <b:include cond='data:this.display == &quot;cloud&quot;' name='cloud'/>
+        </div>
+    </b:includable>
+    <b:includable id='list'>
+        <ul>
+            <b:loop values='data:labels' var='label'>
+                <li>
+                    <a class='label-name' expr:href='data:label.url + &quot;?&amp;max-results=6&quot;'>
+                        <data:label.name/>
+                        <b:if cond='data:this.showFreqNumbers'>
+                            <span class='label-count'>(<data:label.count/>)</span>
+                        </b:if>
+                    </a>
+                </li>
+            </b:loop>
+        </ul>
+    </b:includable>
+  </b:widget>
+  <b:widget id='Image2' locked='false' title='Widget Banner (label jasa)' type='Image' visible='false'>
+    <b:includable id='main'>
+        <b:if cond='data:title'>
+            <div class='normalwidget-title'>
+                <h2 class='title'><data:title/></h2>
+            </div>
+        </b:if>
+        <b:include name='content'/>
+    </b:includable>
+    <b:includable id='content'>
+        <div class='widget-content'>
+            <b:tag cond='data:link' expr:href='data:link' name='a'>
+                <img class='lazyload' expr:alt='data:title' expr:data-src='data:sourceUrl' expr:height='data:height' expr:id='data:widget.instanceId + &quot;_img&quot;' expr:width='data:width' src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAABCAYAAAD9yd/wAAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAAPSURBVAiZY+zt7c1kwAIALtACEvr8z1AAAAAASUVORK5CYII='/>
+                <div class='lazy-loading'/>
+            </b:tag>
+            <br/>
+            <b:if cond='data:caption'>
+                <span class='caption'><data:caption/></span>
+            </b:if>
+        </div>
+    </b:includable>
+  </b:widget>
+  <b:widget id='HTML75' locked='false' title='Widget HTML (label jasa)' type='HTML' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'/>
+    </b:widget-settings>
+    <b:includable id='main'>
+        <b:if cond='data:content'>
+            <b:if cond='data:title'>
+                <div class='normalwidget-title html'>
+                    <h2 class='title'><data:title/></h2>
+                </div>
+            </b:if>
+            <div class='widget-content'>
+                <data:content/>
+            </div>
+        </b:if>
+    </b:includable>
+  </b:widget>
+  <b:widget id='Image1' locked='false' title='Widget Banner (label produk)' type='Image' visible='false'>
+    <b:includable id='main'>
+        <b:if cond='data:title'>
+            <div class='normalwidget-title'>
+                <h2 class='title'><data:title/></h2>
+            </div>
+        </b:if>
+        <b:include name='content'/>
+    </b:includable>
+    <b:includable id='content'>
+        <div class='widget-content'>
+            <b:tag cond='data:link' expr:href='data:link' name='a'>
+                <img class='lazyload' expr:alt='data:title' expr:data-src='data:sourceUrl' expr:height='data:height' expr:id='data:widget.instanceId + &quot;_img&quot;' expr:width='data:width' src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAABCAYAAAD9yd/wAAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAAPSURBVAiZY+zt7c1kwAIALtACEvr8z1AAAAAASUVORK5CYII='/>
+                <div class='lazy-loading'/>
+            </b:tag>
+            <br/>
+            <b:if cond='data:caption'>
+                <span class='caption'><data:caption/></span>
+            </b:if>
+        </div>
+    </b:includable>
+  </b:widget>
+  <b:widget id='HTML76' locked='false' title='Kode Iklan Atas' type='HTML' version='2' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'/>
+    </b:widget-settings>
+    <b:includable id='main'>
+                <div class='widget-content kode-iklan-atas'>
+                    <data:content/>
+                </div>
+            </b:includable>
+  </b:widget>
+  <b:widget id='HTML77' locked='false' title='Kode Iklan Tengah 1' type='HTML' version='2' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'/>
+    </b:widget-settings>
+    <b:includable id='main'>
+                <div class='widget-content kode-iklan-tengah'>
+                    <data:content/>
+                </div>
+            </b:includable>
+  </b:widget>
+  <b:widget id='HTML78' locked='false' title='Kode Iklan Tengah 2' type='HTML' version='2' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'/>
+    </b:widget-settings>
+    <b:includable id='main'>
+                <div class='widget-content kode-iklan-tengah'>
+                    <data:content/>
+                </div>   
+            </b:includable>
+  </b:widget>
+  <b:widget id='HTML79' locked='false' title='Kode Iklan Bawah' type='HTML' version='2' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'/>
+    </b:widget-settings>
+    <b:includable id='main'>
+                <div class='widget-content kode-iklan-bawah'>
+                    <data:content/>
+                </div>
+            </b:includable>
+  </b:widget>
+  <b:widget id='HTML8' locked='false' title='Widget HTML (label jasa)' type='HTML' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'/>
+    </b:widget-settings>
+    <b:includable id='main'>
+        <b:if cond='data:content'>
+            <b:if cond='data:title'>
+                <div class='normalwidget-title html'>
+                    <h2 class='title'><data:title/></h2>
+                </div>
+            </b:if>
+            <div class='widget-content'>
+                <data:content/>
+            </div>
+        </b:if>
+    </b:includable>
+  </b:widget>
+  <b:widget id='HTML7' locked='false' title='Widget HTML (label produk)' type='HTML' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'/>
+    </b:widget-settings>
+    <b:includable id='main'>
+        <b:if cond='data:content'>
+            <b:if cond='data:title'>
+                <div class='normalwidget-title html'>
+                    <h2 class='title'><data:title/></h2>
+                </div>
+            </b:if>
+            <div class='widget-content'>
+                <data:content/>
+            </div>
+        </b:if>
+    </b:includable>
+  </b:widget>
+  <b:widget cond='data:view.isSingleItem and data:posts any (p =&gt; p.id != data:view.postId)' id='PopularPosts1' locked='false' title='' type='PopularPosts' version='2' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='numItemsToShow'>3</b:widget-setting>
+      <b:widget-setting name='showThumbnails'>false</b:widget-setting>
+      <b:widget-setting name='showSnippets'>false</b:widget-setting>
+      <b:widget-setting name='timeRange'>LAST_YEAR</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main' var='this'>
+
+        <div>
+            <b:class cond='data:postDisplay.showFeaturedImage' name='popular-post-widget-title'/>
+            <b:class cond='not data:postDisplay.showFeaturedImage' name='normalwidget-title'/>
+            <b:if cond='data:title != &quot;&quot;'>
+                <h2 class='title'><data:title/></h2>
+            </b:if>
+        </div>
+
+        <div class='widget-content'>
+
+            <div class='popular-posts-wrap'>
+            
+                <!-- kecualikan postingan dengan label produk pada widget popular posts -->
+                <b:with value='data:view.isMultipleItems or data:view.isSingleItem ? data:posts filter (p =&gt; p.labels none (l =&gt; l.name in [&quot;Produk&quot;,&quot;Products&quot;,&quot;Jasa&quot;,&quot;Services&quot;])) : data:posts' var='posts'>
+                    <b:loop index='i' values='data:posts' var='post'> 
+                        <div>
+                            <b:class cond='data:i == 0' name='the-most-popular'/>
+                            <b:class cond='data:i != 0' name='popular-post-content'/>
+                            <!-- Featured image only first post -->
+                            <b:if cond='data:i == 0'>
+                                <b:include name='popularPostImage'/>
+                            </b:if>
+                            <!-- Content -->
+                            <div class='popular-post-info'>
+                                <b:class cond='data:i == 0 and data:postDisplay.showFeaturedImage' name='info-has-thumbnail'/>
+                                <b:include name='popularPostTitle'/>
+                                <b:include name='popularPostSnippet'/>
+                            </div>
+                        </div>
+                    </b:loop>
+                </b:with>
+
+            </div>
+
+        </div>
+
+    </b:includable>
+    <b:includable id='blogThisShare'>
+  <b:with value='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=270,width=475\&quot;); return false;&quot;' var='onclick'>
+    <b:include name='platformShare'/>
+  </b:with>
+</b:includable>
+    <b:includable id='bylineByName' var='byline'>
+  <b:switch var='data:byline.name'>
+  <b:case value='share'/>
+    <b:include cond='data:post.shareUrl' name='postShareButtons'/>
+  <b:case value='comments'/>
+    <b:include cond='data:post.allowComments' name='postCommentsLink'/>
+  <b:case value='location'/>
+    <b:include cond='data:post.location' name='postLocation'/>
+  <b:case value='timestamp'/>
+    <b:include cond='not data:view.isPage' name='postTimestamp'/>
+  <b:case value='author'/>
+    <b:include name='postAuthor'/>
+  <b:case value='labels'/>
+    <b:include cond='data:post.labels' name='postLabels'/>
+  <b:case value='icons'/>
+    <b:include cond='data:post.emailPostUrl' name='emailPostIcon'/>
+  </b:switch>
+</b:includable>
+    <b:includable id='bylineRegion' var='regionItems'>
+  <b:loop values='data:regionItems' var='byline'>
+    <b:include data='byline' name='bylineByName'/>
+  </b:loop>
+</b:includable>
+    <b:includable id='commentsLink'>
+  <a class='comment-link' expr:href='data:post.commentsUrl' expr:onclick='data:post.commentsUrlOnclick'>
+    <b:if cond='data:post.numberOfComments &gt; 0'>
+      <b:message name='messages.numberOfComments'>
+        <b:param expr:value='data:post.numberOfComments' name='numComments'/>
+      </b:message>
+    <b:else/>
+      <data:messages.postAComment/>
+    </b:if>
+  </a>
+</b:includable>
+    <b:includable id='commentsLinkIframe'>
+  <!-- G+ comments, no longer available. The includable is retained for backwards-compatibility. -->
+</b:includable>
+    <b:includable id='emailPostIcon'>
+  <span class='byline post-icons'>
+    <!-- email post links -->
+    <span class='item-action'>
+      <a expr:href='data:post.emailPostUrl' expr:title='data:messages.emailPost'>
+        <b:include data='{ iconClass: &quot;touch-icon sharing-icon&quot; }' name='emailIcon'/>
+      </a>
+    </span>
+  </span>
+</b:includable>
+    <b:includable id='facebookShare'>
+  <b:with value='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=430,width=640\&quot;); return false;&quot;' var='onclick'>
+    <b:include name='platformShare'/>
+  </b:with>
+</b:includable>
+    <b:includable id='footerBylines'>
+  <b:if cond='data:widgets.Blog.first.footerBylines'>
+    <b:loop index='i' values='data:widgets.Blog.first.footerBylines' var='region'>
+      <b:if cond='not data:region.items.empty'>
+        <div expr:class='&quot;post-footer-line post-footer-line-&quot; + (data:i + 1)'>
+          <b:with value='&quot;footer-&quot; + (data:i + 1)' var='regionName'>
+            <b:include data='region.items' name='bylineRegion'/>
+          </b:with>
+        </div>
+      </b:if>
+    </b:loop>
+  </b:if>
+</b:includable>
+    <b:includable id='googlePlusShare'>
+</b:includable>
+    <b:includable id='headerByline'>
+  <b:if cond='data:widgets.Blog.first.headerByline'>
+    <div class='post-header'>
+      <div class='post-header-line-1'>
+        <b:with value='&quot;header-1&quot;' var='regionName'>
+          <b:include data='data:widgets.Blog.first.headerByline.items' name='bylineRegion'/>
+        </b:with>
+      </div>
+    </div>
+  </b:if>
+</b:includable>
+    <b:includable id='linkShare'>
+  <b:with value='&quot;window.prompt(\&quot;Copy to clipboard: Ctrl+C, Enter\&quot;, \&quot;&quot; + data:originalUrl + &quot;\&quot;); return false;&quot;' var='onclick'>
+    <b:include name='platformShare'/>
+  </b:with>
+</b:includable>
+    <b:includable id='otherSharingButton'>
+  <span class='sharing-platform-button sharing-element-other' expr:aria-label='data:messages.shareToOtherApps.escaped' expr:data-url='data:originalUrl' expr:title='data:messages.shareToOtherApps.escaped' role='menuitem' tabindex='-1'>
+    <b:with value='{key: &quot;sharingOther&quot;}' var='platform'>
+      <b:include name='sharingPlatformIcon'/>
+    </b:with>
+    <span class='platform-sharing-text'><data:messages.shareOtherApps.escaped/></span>
+  </span>
+</b:includable>
+    <b:includable id='platformShare'>
+  <a expr:class='&quot;goog-inline-block sharing-&quot; + data:platform.key' expr:data-url='data:originalUrl' expr:href='data:shareUrl + &quot;&amp;target=&quot; + data:platform.target' expr:onclick='data:onclick ? data:onclick : &quot;&quot;' expr:title='data:platform.shareMessage' target='_blank'>
+    <span class='share-button-link-text'>
+      <data:platform.shareMessage/>
+    </span>
+  </a>
+</b:includable>
+    <b:includable id='popularPostImage'>
+        <b:if cond='data:postDisplay.showFeaturedImage'>
+            <div class='popular-post-thumbnail'>
+                <b:if cond='data:post.featuredImage'>
+                    <b:if cond='data:post.featuredImage.isYoutube'>
+                        <a expr:href='data:post.link ?: data:post.url'>
+                            <img class='lazyload' expr:alt='data:post.title ? data:post.title : data:messages.image' expr:data-src='data:post.featuredImage.youtubeMaxResDefaultUrl.isResizable ? resizeImage(data:post.featuredImage.youtubeMaxResDefaultUrl, 300, &quot;16:9&quot;) : data:post.featuredImage.youtubeMaxResDefaultUrl' height='169' src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAJCAYAAAA7KqwyAAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAD6AAAA+gBtXtSawAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAAYSURBVCiRY0xISOBgoAAwUaJ51IBhYwAAuQABOsYCprwAAAAASUVORK5CYII=' width='300'/>
+                            <div class='lazy-loading'/>
+                        </a>
+                    <b:else/>
+                        <a expr:href='data:post.link ?: data:post.url'>
+                            <img class='lazyload' expr:alt='data:post.title ? data:post.title : data:messages.image' expr:data-src='data:post.featuredImage.isResizable ? resizeImage(data:post.featuredImage, 300, &quot;16:9&quot;) : data:post.featuredImage' height='169' src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAJCAYAAAA7KqwyAAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAD6AAAA+gBtXtSawAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAAYSURBVCiRY0xISOBgoAAwUaJ51IBhYwAAuQABOsYCprwAAAAASUVORK5CYII=' width='300'/>
+                            <div class='lazy-loading'/>
+                        </a>
+                    </b:if>
+                <b:else/><!-- fallback -->
+                    <a expr:href='data:post.link ?: data:post.url'>
+                        <img class='lazyload' expr:alt='data:messages.image' expr:data-src='resizeImage(&quot;//1.bp.blogspot.com/-sLMytth04W8/XtoBMx9lUjI/AAAAAAAAHmM/zK-toM5XTacePvBHnpIO_tfzjg63BD3ZgCK4BGAsYHg/w800/nomage%2B%25281%2529.png&quot;, 300, &quot;16:9&quot;)' height='169' src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAJCAYAAAA7KqwyAAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAD6AAAA+gBtXtSawAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAAYSURBVCiRY0xISOBgoAAwUaJ51IBhYwAAuQABOsYCprwAAAAASUVORK5CYII=' width='300'/>
+                        <div class='lazy-loading'/>
+                    </a>
+                </b:if>
+            </div>
+        </b:if>
+    </b:includable>
+    <b:includable id='popularPostSnippet'>
+        <b:if cond='data:postDisplay.showSnippet'>
+            <div class='popular-post-snippet'>
+                <b:eval expr='snippet(data:post.snippets.long, { length: 60 })'/>
+            </div>
+        </b:if>
+    </b:includable>
+    <b:includable id='popularPostTitle'>
+        <p class='popular-post-title'>
+            <a expr:href='data:post.link ?: data:post.url'>
+            <b:eval expr='data:post.title ? data:post.title : data:messages.noTitle'/>
+            </a>
+        </p>
+    </b:includable>
+    <b:includable id='postAuthor'>
+  <span class='byline post-author vcard'>
+    <span class='post-author-label'>
+      <data:byline.label/>
+    </span>
+    <span class='fn'>
+      <b:if cond='data:post.author.profileUrl'>
+        <meta expr:content='data:post.author.profileUrl'/>
+        <a class='g-profile' expr:href='data:post.author.profileUrl' rel='author' title='author profile'>
+          <span><data:post.author.name/></span>
+        </a>
+      <b:else/>
+        <span><data:post.author.name/></span>
+      </b:if>
+    </span>
+  </span>
+</b:includable>
+    <b:includable id='postCommentsLink'>
+  <span class='byline post-comment-link container'>
+    <b:include cond='data:post.commentSource != 1' name='commentsLink'/>
+  </span>
+</b:includable>
+    <b:includable id='postJumpLink' var='post'>
+  <div class='jump-link flat-button'>
+    <a expr:href='data:post.url fragment &quot;more&quot;' expr:title='data:post.title'>
+      <b:eval expr='data:blog.jumpLinkMessage'/>
+    </a>
+  </div>
+</b:includable>
+    <b:includable id='postLabels'>
+  <span class='byline post-labels'>
+    <span class='byline-label'><data:byline.label/></span>
+    <b:loop index='i' values='data:post.labels' var='label'>
+      <a expr:href='data:label.url' rel='tag'>
+        <data:label.name/>
+      </a>
+    </b:loop>
+  </span>
+</b:includable>
+    <b:includable id='postLocation'>
+  <span class='byline post-location'>
+    <data:byline.label/>
+    <a expr:href='data:post.location.mapsUrl' target='_blank'><data:post.location.name/></a>
+  </span>
+</b:includable>
+    <b:includable id='postReactions'>
+  <!-- Reaction feature no longer available. The includable is retained for backwards-compatibility. -->
+</b:includable>
+    <b:includable id='postShareButtons'>
+  <div class='byline post-share-buttons goog-inline-block'>
+    <b:with value='data:sharingId ?: ((data:widget.instanceId ?: &quot;sharing&quot;) + &quot;-&quot; + (data:regionName ?: &quot;byline&quot;) + &quot;-&quot; + data:post.id)' var='sharingId'>
+      <!-- Note: 'sharingButtons' includable is from the default Sharing widget markup. -->
+      <b:include data='{                                                sharingId: data:sharingId,                                                originalUrl: data:post.url,                                                platforms: data:this.sharing.platforms,                                                shareUrl: data:post.shareUrl,                                                shareTitle: data:post.title,                                              }' name='sharingButtons'/>
+    </b:with>
+  </div>
+</b:includable>
+    <b:includable id='postTimestamp'>
+  <span class='byline post-timestamp'>
+    <data:byline.label/>
+    <b:if cond='data:post.url'>
+      <meta expr:content='data:post.url.canonical'/>
+      <a class='timestamp-link' expr:href='data:post.url' rel='bookmark' title='permanent link'>
+        <time class='published' expr:datetime='data:post.date.iso8601' expr:title='data:post.date.iso8601'>
+          <data:post.date/>
+        </time>
+      </a>
+    </b:if>
+  </span>
+</b:includable>
+    <b:includable id='sharingButton'>
+  <span expr:aria-label='data:platform.shareMessage' expr:class='&quot;sharing-platform-button sharing-element-&quot; + data:platform.key' expr:data-href='data:shareUrl + &quot;&amp;target=&quot; + data:platform.target' expr:data-url='data:originalUrl' expr:title='data:platform.shareMessage' role='menuitem' tabindex='-1'>
+    <b:include name='sharingPlatformIcon'/>
+    <span class='platform-sharing-text'><data:platform.name/></span>
+  </span>
+</b:includable>
+    <b:includable id='sharingButtonContent'>
+  <div class='flat-icon-button ripple'>
+    <b:include name='shareIcon'/>
+  </div>
+</b:includable>
+    <b:includable id='sharingButtons'>
+  <div class='sharing' expr:aria-owns='&quot;sharing-popup-&quot; + data:sharingId' expr:data-title='data:shareTitle'>
+    <button class='sharing-button touch-icon-button' expr:aria-controls='&quot;sharing-popup-&quot; + data:sharingId' expr:aria-label='data:messages.share.escaped' expr:id='&quot;sharing-button-&quot; + data:sharingId' role='button'>
+      <b:include name='sharingButtonContent'/>
+    </button>
+    <b:include name='sharingButtonsMenu'/>
+  </div>
+</b:includable>
+    <b:includable id='sharingButtonsMenu'>
+  <div class='share-buttons-container'>
+    <ul aria-hidden='true' class='share-buttons hidden' expr:aria-label='data:messages.share.escaped' expr:id='&quot;sharing-popup-&quot; + data:sharingId' role='menu'>
+      <b:loop values='(data:platforms ?: data:blog.sharing.platforms) filter (p =&gt; p.key not in {&quot;blogThis&quot;})' var='platform'>
+        <li>
+          <b:include name='sharingButton'/>
+        </li>
+      </b:loop>
+      <li aria-hidden='true' class='hidden'>
+        <b:include name='otherSharingButton'/>
+      </li>
+    </ul>
+  </div>
+</b:includable>
+    <b:includable id='sharingPlatformIcon'>
+  <b:include data='{ iconClass: (&quot;touch-icon sharing-&quot; + data:platform.key) }' expr:name='data:platform.key + &quot;Icon&quot;'/>
+</b:includable>
+    <b:includable id='snippetedPostByline'>
+  <b:with value='(data:widgets first (w =&gt; w.type == &quot;Blog&quot;)).allBylineItems' var='blogBylines'>
+    <div class='item-byline'>
+      <b:with value='data:blogBylines first (i =&gt; i.name == &quot;author&quot;)' var='byline'>
+        <b:include cond='data:byline and data:this.postDisplay.showAuthor' data='post' name='postAuthor'/>
+      </b:with>
+      <b:with value='data:blogBylines first (i =&gt; i.name == &quot;timestamp&quot;)' var='byline'>
+        <b:include cond='data:byline and data:this.postDisplay.showDate' data='post' name='postTimestamp'/>
+      </b:with>
+    </div>
+  </b:with>
+</b:includable>
+    <b:includable id='snippetedPostContent'>
+  <div class='post-content'>
+    <b:include cond='data:this.postDisplay.showTitle' name='snippetedPostTitle'/>
+    <b:include cond='data:this.postDisplay.showDate or data:this.postDisplay.showAuthor' name='snippetedPostByline'/>
+    <b:include cond='data:this.postDisplay.showSnippet' data='post' name='postSnippet'/>
+    <b:include cond='data:this.postDisplay.showFeaturedImage and data:post.featuredImage' name='snippetedPostThumbnail'/>
+  </div>
+</b:includable>
+    <b:includable id='snippetedPostThumbnail'>
+  <div class='item-thumbnail'>
+    <a expr:href='data:post.url'>
+      <b:include data='{                         image: data:post.featuredImage,                         imageSizes: [72, 144],                         imageRatio: &quot;1:1&quot;,                         sourceSizes: &quot;72px&quot;                        }' name='responsiveImage'/>
+    </a>
+  </div>
+</b:includable>
+    <b:includable id='snippetedPostTitle'>
+  <b:if cond='data:post.title != &quot;&quot;'>
+    <h3 class='post-title'><a expr:href='data:post.url'><data:post.title/></a></h3>
+  </b:if>
+</b:includable>
+    <b:includable id='snippetedPosts'>
+  <div role='feed'>
+    <!-- Don't render the post that we're currently already looking at. -->
+    <b:loop values='data:posts filter (p =&gt; p.id != data:view.postId)' var='post'>
+      <article class='post' role='article'>
+        <b:include name='snippetedPostContent'/>
+      </article>
+    </b:loop>
+  </div>
+</b:includable>
+  </b:widget>
+  <b:widget id='HTML9' locked='false' title='Kode Iklan Atas' type='HTML' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'/>
+    </b:widget-settings>
+    <b:includable id='main'>
+        <b:if cond='data:content'>
+            <b:if cond='data:title'>
+                <div class='normalwidget-title html'>
+                    <h2 class='title'><data:title/></h2>
+                </div>
+            </b:if>
+            <div class='widget-content'>
+                <data:content/>
+            </div>
+        </b:if>
+    </b:includable>
+  </b:widget>
+  <b:widget id='HTML831' locked='false' title='Widget HTML #3' type='HTML' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<script id="_waukso">var _wau = _wau || []; _wau.push(["small", "wer5fv7ac5", "kso"]);</script><script async="async" src="//waust.at/s.js"></script>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+        <b:if cond='data:content'>
+            <b:if cond='data:title'>
+                <div class='normalwidget-title html'>
+                    <h2 class='title'><data:title/></h2>
+                </div>
+            </b:if>
+            <div class='widget-content'>
+                <data:content/>
+            </div>
+        </b:if>
+    </b:includable>
+  </b:widget>
+  <b:widget id='HTML4' locked='false' title='Kode Menu Navigasi' type='HTML' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<li><a href="https://www.example.com/p/daftar-novel.html">Novels</a></li>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+        <b:if cond='data:content'>
+            <b:if cond='data:title'>
+                <div class='normalwidget-title html'>
+                    <h2 class='title'><data:title/></h2>
+                </div>
+            </b:if>
+            <div class='widget-content'>
+                <data:content/>
+            </div>
+        </b:if>
+    </b:includable>
+  </b:widget>
+  <b:widget id='PageList1' locked='false' title='Menu Halaman Statis' type='PageList' version='2' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='pageListJson'><![CDATA[{"9020264694313767793":{"href":"https://www.example.com/p/terms-of-service.html","position":4,"title":"Terms of Service"},"link0":{"href":"http://www.example.com/","position":0,"title":"Home"},"8401037365104473780":{"href":"https://www.example.com/p/privacy-and-cookies.html","position":3,"title":"Privacy Policy"},"7465470770070347148":{"href":"https://www.example.com/p/about.html","position":1,"title":"About Me"},"3306198793256906068":{"href":"https://www.example.com/p/disclaimer.html","position":2,"title":"Disclaimer"}}]]></b:widget-setting>
+      <b:widget-setting name='homeTitle'>Home</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+        <b:if cond='data:title'>
+            <div class='normalwidget-title'>
+                <h2 class='title'><data:title/></h2>
+            </div>
+        </b:if>
+        <b:include name='content'/>
+    </b:includable>
+    <b:includable id='content'>
+        <div class='widget-content'>
+            <b:include name='pageList'/>
+        </div>
+    </b:includable>
+    <b:includable id='overflowButton'>
+        <b:include name='verticalMoreIcon'/>
+    </b:includable>
+    <b:includable id='overflowablePageList'>
+        <div class='overflowable-container'>
+            <div class='overflowable-contents'>
+                <div class='container'>
+                    <b:with value='true' var='overflow'>
+                        <b:with value='&quot;tabs&quot;' var='pageListClass'>
+                            <b:include name='pageList'/>
+                        </b:with>
+                    </b:with>
+                </div>
+            </div>
+            <div class='overflow-button hidden'>
+                <b:include name='overflowButton'/>
+            </div>
+        </div>
+    </b:includable>
+    <b:includable id='pageLink'>
+        <li>
+            <b:class cond='data:overflow' name='overflowable-item'/>
+            <b:class cond='data:link.isCurrentPage' name='selected'/>
+            <a expr:href='data:link.href'><data:link.title/></a>
+        </li>
+    </b:includable>
+    <b:includable id='pageList'>
+        <ul>
+            <b:class cond='data:pageListClass' expr:name='data:pageListClass'/>
+            <b:loop values='data:links' var='link'>
+                <b:include name='pageLink'/>
+            </b:loop>
+        </ul>
+    </b:includable>
+  </b:widget>
+  <b:widget id='HTML3' locked='false' title='Kode Icon Media Sosial' type='HTML' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<a aria-label="facebook-icon" href="https://www.example.com/"><span class="social-icon facebook-icon"><i></i></span></a>
+<a aria-label="twitter-icon" href="https://www.example.com/"><span class="social-icon twitter-icon"><i></i></span></a>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+        <b:if cond='data:content'>
+            <b:if cond='data:title'>
+                <div class='normalwidget-title html'>
+                    <h2 class='title'><data:title/></h2>
+                </div>
+            </b:if>
+            <div class='widget-content'>
+                <data:content/>
+            </div>
+        </b:if>
+    </b:includable>
+  </b:widget>
+  <b:widget id='HTML6' locked='false' title='Widget HTML #2 (homepage)' type='HTML' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'/>
+    </b:widget-settings>
+    <b:includable id='main'>
+        <b:if cond='data:content'>
+            <b:if cond='data:title'>
+                <div class='normalwidget-title html'>
+                    <h2 class='title'><data:title/></h2>
+                </div>
+            </b:if>
+            <div class='widget-content'>
+                <data:content/>
+            </div>
+        </b:if>
+    </b:includable>
+  </b:widget>
+  <b:widget id='HTML5' locked='false' title='Widget HTML #1' type='HTML' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'/>
+    </b:widget-settings>
+    <b:includable id='main'>
+        <b:if cond='data:content'>
+            <b:if cond='data:title'>
+                <div class='normalwidget-title html'>
+                    <h2 class='title'><data:title/></h2>
+                </div>
+            </b:if>
+            <div class='widget-content'>
+                <data:content/>
+            </div>
+        </b:if>
+    </b:includable>
+  </b:widget>
+  <b:widget id='HTML2' locked='false' title='Custom CSS' type='HTML' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'/>
+    </b:widget-settings>
+    <b:includable id='main'>
+        <b:if cond='data:content'>
+            <b:if cond='data:title'>
+                <div class='normalwidget-title html'>
+                    <h2 class='title'><data:title/></h2>
+                </div>
+            </b:if>
+            <div class='widget-content'>
+                <data:content/>
+            </div>
+        </b:if>
+    </b:includable>
+  </b:widget>
+  <b:widget id='HTML1' locked='false' title='Kode Pengaturan Template' type='HTML' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<script>
+linkMagzSetting = {
+	menuSticky : false,
+	relatedPosts : false,
+	jumlahRelatedPosts : "0",
+	relatedPostsThumb : false,
+	infiniteScrollNav : false,
+	tombolDarkmode : true,
+	scrollToTop : true,
+	fullwidthImage : true,
+	bacaJuga : false,
+	jumlahBacaJuga : "0",
+	judulBacaJuga : "Baca Juga",
+	judulTOC : "Daftar Isi",
+	tombolPesanWA : false,
+	judulPesanWA : "Chat WhatsApp",
+	nomorWA : "62XXXXXXXXX",
+	teksPesanWA : "Halo Admin, Saya Mau Pesan",
+};
+</script>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+        <b:if cond='data:content'>
+            <b:if cond='data:title'>
+                <div class='normalwidget-title html'>
+                    <h2 class='title'><data:title/></h2>
+                </div>
+            </b:if>
+            <div class='widget-content'>
+                <data:content/>
+            </div>
+        </b:if>
+    </b:includable>
+  </b:widget>
+</b:section>
+
+<div class='nv-ad nv-ad-bottom' data-ad-slot='bottom'/>
+
+</main>
+
+<!-- =============== ToC DRAWER =============== -->
+<div aria-labelledby='nvDrawerTitle' aria-modal='true' class='nv-drawer' id='nvDrawer' role='dialog'>
+  <div class='scrim' data-close='1'/>
+  <aside class='panel'>
+    <header>
+      <h3 id='nvDrawerTitle'>Chapters</h3>
+      <span style='flex:1'/>
+      <button aria-label='Close' class='nv-iconbtn' data-close='1' type='button'>&#10005;</button>
+    </header>
+    <div class='list' id='nvDrawerList'/>
+  </aside>
+</div>
+
+<!-- =============== FOOTER =============== -->
+<footer class='nv-foot'>
+  <div class='nv-foot-inner'>
+    <div class='nv-foot-brand'>
+      <strong>YourName</strong>
+      <span class='nv-foot-tag'>A quiet place to read.</span>
+    </div>
+    <nav aria-label='Site information' class='nv-foot-nav'>
+      <a href='/p/disclaimer.html'>Disclaimer</a>
+      <a href='/p/privacy-policy.html'>Privacy Policy</a>
+      <a href='/p/terms-of-service.html'>Terms of Service</a>
+      <a href='#' id='nvCookieReopen'>Cookie Settings</a>
+    </nav>
+    <div class='nv-foot-meta'>
+      <small>&#169; <script>document.write(new Date().getFullYear())</script> YourName &#183; Crafted with care for novel readers worldwide.</small>
+    </div>
+  </div>
+
+  <!-- Mandatory Blogger attribution widget &#8212; kept (required by Blogger) but visually suppressed. -->
+  <b:section class='hidden' id='footer' name='Footer' showaddelement='no'>
+    <b:widget id='Attribution1' locked='true' title='' type='Attribution' visible='true'>
+      <b:widget-settings>
+        <b:widget-setting name='copyright'/>
+      </b:widget-settings>
+      <b:includable id='main' var='this'>
+  <div class='widget-content'>
+    <div class='blogger'>
+      <a expr:href='data:bloggerUrl' rel='nofollow'>
+        <b:include name='flatBloggerIcon'/>
+        <b:message name='messages.poweredByBlogger'/>
+      </a>
+    </div>
+
+    <b:if cond='data:imageAuthor'>
+      <div class='image-attribution'>
+        <b:if cond='data:imageAuthor.url'>
+          <b:message name='messages.templateImagesByLink'>
+            <b:param expr:value='data:imageAuthor.url'/>
+            <b:param expr:value='data:imageAuthor.name'/>
+          </b:message>
+        <b:else/>
+          <b:message name='messages.templateImagesBy'>
+            <b:param expr:value='data:imageAuthor.name'/>
+          </b:message>
+        </b:if>
+      </div>
+    </b:if>
+
+    <b:if cond='data:copyright != &quot;&quot;'>
+      <div class='copyright'><data:copyright/></div>
+    </b:if>
+  </div>
+</b:includable>
+    </b:widget>
+  </b:section>
+</footer>
+
+<!-- =============== COOKIE CONSENT BANNER =============== -->
+<div aria-hidden='true' aria-labelledby='nvCookieTitle' class='nv-cookie' id='nvCookie' role='dialog'>
+  <div class='nv-cookie-body'>
+    <h3 id='nvCookieTitle'>We use cookies</h3>
+    <p>
+      YourName uses cookies and similar technologies to keep your reading position, remember your theme &amp; font preferences, and &#8212; if you accept &#8212; to show personalized ads via Google AdSense. You can change your choice anytime via &#8220;Cookie Settings&#8221; in the footer.
+      Read our <a href='/p/privacy-policy.html'>Privacy Policy</a> for details.
+    </p>
+  </div>
+  <div class='nv-cookie-actions'>
+    <button class='nv-cookie-btn ghost' id='nvCookieReject' type='button'>Reject non-essential</button>
+    <button class='nv-cookie-btn primary' id='nvCookieAccept' type='button'>Accept all</button>
+  </div>
+</div>
+
+<!-- =============== APP SCRIPT =============== -->
+<script>//<![CDATA[
+(function(){
+  'use strict';
+
+  // ---------- Config ----------
+  var CFG = {
+    ADSENSE_CLIENT: 'ca-pub-XXXXXXXXXXXXXXXX',
+    // AD_SLOTS: leave empty strings to use Auto Ads only (Google AI picks placement).
+    // To enable manual ad units, create ad units in AdSense console, then paste their
+    // 10-digit slot IDs here. Manual units render at the placeholder positions in the theme.
+    AD_SLOTS: { 'above-title':'', 'below-article':'', 'top':'', 'bottom':'', 'inarticle':'' },
+    INSERT_AD_EVERY_PARAGRAPHS: 6,
+    NOVEL_INDEX_LABEL: 'novel-index',
+    CACHE_TTL_MS: 1000*60*30 // 30 min
+  };
+
+  // ---------- Tiny utils ----------
+  var $  = function(s,r){return (r||document).querySelector(s)};
+  var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var ls = {
+    get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+    set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  };
+  var debounce = function(fn,ms){var t;return function(){clearTimeout(t);var a=arguments,c=this;t=setTimeout(function(){fn.apply(c,a)},ms)}};
+
+  // ---------- Theme toggle ----------
+  (function(){
+    var saved = ls.get('nv:theme', null);
+    var sys = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', saved || sys);
+    var btn = $('#nvThemeBtn');
+    if(!btn) return;
+    btn.addEventListener('click', function(){
+      var order = ['light','dark','sepia'];
+      var cur = document.documentElement.getAttribute('data-theme') || 'light';
+      var nxt = order[(order.indexOf(cur)+1)%order.length];
+      document.documentElement.setAttribute('data-theme', nxt);
+      ls.set('nv:theme', nxt);
+    });
+  })();
+
+  // ---------- Reading progress bar ----------
+  (function(){
+    var bar = $('#nvProgress'); if(!bar) return;
+    var article = $('#nvArticle');
+    if(!article){ bar.style.display='none'; return; }
+    var update = function(){
+      var rect = article.getBoundingClientRect();
+      var total = article.offsetHeight - window.innerHeight;
+      var scrolled = Math.min(Math.max(-rect.top, 0), Math.max(total,1));
+      var pct = total>0 ? (scrolled/total)*100 : 0;
+      bar.style.width = pct.toFixed(1) + '%';
+      // Auto-save reading position
+      if(window._nvPostId){
+        ls.set('nv:pos:'+window._nvPostId, {y: window.scrollY, t: Date.now()});
+      }
+    };
+    window.addEventListener('scroll', update, {passive:true});
+    window.addEventListener('resize', update);
+    update();
+  })();
+
+  // ---------- Chapter number parsing ----------
+  // Supports: "Chapter 12", "Ch. 001", "Bab 5", "第12話", "Volume 2 Chapter 3", "Ep 7", roman numerals (I-XX), "001 - Title"
+  var ROMAN = {I:1,V:5,X:10,L:50,C:100,D:500,M:1000};
+  function romanToInt(s){
+    var n=0,p=0; s=s.toUpperCase();
+    for(var i=s.length-1;i>=0;i--){var v=ROMAN[s[i]]; if(!v) return null; if(v<p)n-=v; else{n+=v;p=v}}
+    return n||null;
+  }
+  function parseChapterNumber(title, slug){
+    var sources = [title||'', slug||''];
+    for(var i=0;i<sources.length;i++){
+      var s = sources[i].replace(/[_-]/g,' ').replace(/\s+/g,' ').trim();
+      // Volume X Chapter Y -> use X*1000 + Y for ordering
+      var mvc = s.match(/(?:vol(?:ume)?|book)\s*\.?\s*(\d+)\D+(?:ch(?:apter)?|cap|ep(?:isode)?|bab|p(?:ar)?t|episode|episodio)\s*\.?\s*(\d+(?:\.\d+)?)/i);
+      if(mvc){ return parseFloat(mvc[1])*1000 + parseFloat(mvc[2]); }
+      // Common keyword + number
+      var m = s.match(/(?:chapter|ch(?:ap)?\.?|cap(?:itulo|ítulo|\.)|ep(?:isode|\.)?|bab|episode|episodio|pa?rt|kapitel|глава|глава|第)\s*\.?\s*([0-9]+(?:\.[0-9]+)?)/i);
+      if(m){ return parseFloat(m[1]); }
+      // CJK 第N话/章/回
+      var cjk = s.match(/第\s*([0-9]+(?:\.[0-9]+)?)\s*[話话章回]/);
+      if(cjk){ return parseFloat(cjk[1]); }
+      // Leading number "001 - Title", "12. Title"
+      var lead = s.match(/^\s*([0-9]+(?:\.[0-9]+)?)\b/);
+      if(lead){ return parseFloat(lead[1]); }
+      // Roman numerals after a keyword
+      var rm = s.match(/(?:chapter|ch\.?|part|book|volume)\s+([ivxlcdm]+)\b/i);
+      if(rm){ var r=romanToInt(rm[1]); if(r) return r; }
+      // Any "#12" style
+      var hsh = s.match(/#\s*([0-9]+(?:\.[0-9]+)?)/);
+      if(hsh){ return parseFloat(hsh[1]); }
+    }
+    return null;
+  }
+
+  // ---------- Feed fetcher (JSONP-free, pure JSON) ----------
+  // Blogger feed: /feeds/posts/default/-/LABEL?alt=json&max-results=150&start-index=N
+  function fetchFeedJSON(url){
+    return fetch(url, {credentials:'omit'}).then(function(r){
+      if(!r.ok) throw new Error('feed '+r.status);
+      return r.json();
+    });
+  }
+  function feedRoot(){
+    var meta = $('#nvPostMeta');
+    if(meta){ try{ return JSON.parse(meta.textContent).feedRoot; }catch(e){} }
+    return location.origin + '/';
+  }
+  function feedExtract(json){
+    var entries = (json && json.feed && json.feed.entry) || [];
+    return entries.map(function(e){
+      var url='', alt=(e.link||[]).find(function(l){return l.rel==='alternate'}); if(alt) url=alt.href;
+      var title = (e.title && e.title.$t) || '';
+      var summary = (e.summary && e.summary.$t) || '';
+      var labels = (e.category||[]).map(function(c){return c.term});
+      var thumb  = (e['media$thumbnail'] && e['media$thumbnail'].url) || '';
+      var pub    = (e.published && e.published.$t) || '';
+      return {title:title, url:url, labels:labels, summary:summary, thumb:thumb, published:pub};
+    });
+  }
+  // Paginated fetch — Blogger silently caps each label-feed page at a
+  // variable size (often 25–55) regardless of the requested max-results,
+  // especially when many entries share publication timestamps. We must
+  // therefore advance start-index by the **actual** count returned, not
+  // by the requested step, and keep going until a page returns 0 (or we
+  // hit the safety cap or the feed's openSearch$totalResults).
+  function fetchAllByLabel(label, max){
+    max = max || 5000;
+    var root = feedRoot().replace(/\/$/, '');
+    var step = 150, start = 1, all = [], seen = {}, total = Infinity, guard = 0;
+    function next(){
+      var url = root + '/feeds/posts/default/-/' + encodeURIComponent(label) + '?alt=json&max-results=' + step + '&start-index=' + start;
+      return fetchFeedJSON(url).then(function(j){
+        var f = j && j.feed || {};
+        var t = parseInt((f['openSearch$totalResults']||{}).$t, 10);
+        if(t > 0) total = t;
+        var entries = feedExtract(j);
+        var added = 0;
+        for(var i=0;i<entries.length;i++){
+          var key = entries[i].url || (entries[i].title + '|' + entries[i].published);
+          if(!seen[key]){ seen[key] = 1; all.push(entries[i]); added++; }
+        }
+        guard++;
+        // Stop conditions:
+        //  1) the page returned nothing                     → end of feed
+        //  2) the page added no NEW entries                 → server looping
+        //  3) we've reached or exceeded the announced total → done
+        //  4) safety: hit our hard cap (max) or 60 pages    → bail
+        if(entries.length === 0)         return all;
+        if(added === 0)                  return all;
+        if(all.length >= total)          return all;
+        if(all.length >= max)            return all;
+        if(guard >= 60)                  return all;
+        start += entries.length;          // advance by ACTUAL page size
+        return next();
+      });
+    }
+    return next();
+  }
+  // Sitemap fallback (atom.xml). Returns array of {title,url,labels,published}.
+  function fetchSitemap(){
+    var root = feedRoot().replace(/\/$/, '');
+    return fetch(root + '/atom.xml?redirect=false&start-index=1&max-results=500').then(function(r){return r.text()}).then(function(xml){
+      var doc = new DOMParser().parseFromString(xml,'text/xml');
+      var entries = [].slice.call(doc.getElementsByTagName('entry'));
+      return entries.map(function(en){
+        var get=function(t){var n=en.getElementsByTagName(t)[0]; return n? n.textContent : ''};
+        var links = [].slice.call(en.getElementsByTagName('link'));
+        var alt = links.filter(function(l){return l.getAttribute('rel')==='alternate'})[0];
+        var cats = [].slice.call(en.getElementsByTagName('category')).map(function(c){return c.getAttribute('term')});
+        return {title:get('title'), url:alt? alt.getAttribute('href'):'', labels:cats, summary:get('summary'), thumb:'', published:get('published')};
+      });
+    });
+  }
+
+  // ---------- Cache ----------
+  function cacheGet(key){
+    var v = ls.get('nv:cache:'+key, null);
+    if(!v) return null;
+    if(Date.now() - v.t > CFG.CACHE_TTL_MS) return null;
+    return v.d;
+  }
+  function cacheSet(key,d){ ls.set('nv:cache:'+key, {t:Date.now(), d:d}); }
+
+  // ---------- Build chapter index for a novel (label-based) ----------
+  // The "novel slug" is taken from a chapter post's labels — the first label that is NOT a meta label.
+  var META_LABEL_RE = /^(genre:|status:|tag:|chapter$|novel-index$|featured$)/i;
+  function pickNovelLabel(labels){
+    if(!labels) return null;
+    for(var i=0;i<labels.length;i++){ if(!META_LABEL_RE.test(labels[i])) return labels[i]; }
+    return labels[0]||null;
+  }
+  function buildChapterIndex(novelLabel){
+    var key = 'idx:'+novelLabel;
+    var cached = cacheGet(key);
+    if(cached) return Promise.resolve(cached);
+    return fetchAllByLabel(novelLabel).catch(function(){ return fetchSitemap().then(function(all){
+      return all.filter(function(p){ return p.labels.indexOf(novelLabel) !== -1; });
+    })}).then(function(entries){
+      var enriched = entries.map(function(e){
+        return {
+          title: e.title, url: e.url, labels: e.labels, published: e.published, thumb: e.thumb,
+          num: parseChapterNumber(e.title, (e.url||'').split('/').pop().replace(/\.html?$/,''))
+        };
+      });
+      // Sort ascending by chapter number; fall back to publish date when number is missing.
+      enriched.sort(function(a,b){
+        if(a.num!=null && b.num!=null) return a.num - b.num;
+        if(a.num!=null) return -1;
+        if(b.num!=null) return 1;
+        return new Date(a.published) - new Date(b.published);
+      });
+      cacheSet(key, enriched);
+      return enriched;
+    });
+  }
+
+  // ---------- Render: novel grid (homepage / index) ----------
+  // Always JS-fetched from the `novel-index` label feed. This guarantees that
+  // (a) only novel cards are shown (never raw chapters), (b) the grid never
+  // appears empty due to Blogger widget pagination quirks, and (c) we can show
+  // 100+ novels in one go without server-side pagination.
+  (function(){
+    var grid = $('#nvGrid'); if(!grid) return;
+    if(grid.dataset.mode !== 'novels') return;
+
+    var META_RE = /^(genre:|status:|tag:|chapter$|novel-index$|featured$)/i;
+    function novelSlug(labels){
+      if(!labels||!labels.length) return '';
+      for(var i=0;i<labels.length;i++){ if(!META_RE.test(labels[i])) return labels[i]; }
+      return '';
+    }
+    function statusOf(labels){
+      for(var i=0;i<(labels||[]).length;i++){
+        var l=labels[i].toLowerCase();
+        if(l==='status:completed') return 'completed';
+        if(l==='status:ongoing') return 'ongoing';
+        if(l==='status:hiatus') return 'hiatus';
+      }
+      return '';
+    }
+    function genresOf(labels){
+      return (labels||[]).filter(function(l){return /^genre:/i.test(l)}).map(function(l){return l.substring(6)});
+    }
+    // Pull the highest-resolution thumbnail Blogger gives us
+    function bigThumb(u){ return (u||'').replace(/\/s72-c\//,'/s400/').replace(/\/s\d+(?:-c)?\//,'/s400/'); }
+
+    var state = { items: [], sort: 'latest', filter: null };
+
+    function render(){
+      var arr = state.items.slice();
+      if(state.filter){ arr = arr.filter(function(it){return it.status===state.filter}); }
+      if(state.sort==='az'){ arr.sort(function(a,b){return a.title.localeCompare(b.title)}); }
+      else if(state.sort==='popular'){ arr.sort(function(a,b){ var d=(b.genres.length-a.genres.length); return d!==0? d : (new Date(b.published)-new Date(a.published)); }); }
+      else { arr.sort(function(a,b){return new Date(b.published) - new Date(a.published)}); }
+
+      if(!arr.length){
+        grid.innerHTML = '<p class="nv-empty" style="grid-column:1/-1">No novels found yet. Add posts labeled <code>novel-index</code> to populate this list.</p>';
+        return;
+      }
+      grid.innerHTML = arr.map(function(it){
+        var slug = it.slug;
+        // Prefer the novel-detail post URL (it.url is the post labeled `novel-index`).
+        // Fall back to /search/label/<slug> only if the post URL is missing.
+        var href = it.url || (slug ? ('/search/label/'+encodeURIComponent(slug)) : '#');
+        var cover = it.thumb
+          ? '<img alt="" loading="lazy" decoding="async" src="'+escapeHtml(bigThumb(it.thumb))+'"/>'
+          : '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--fg-2);font-size:12px">No cover</div>';
+        var badge = it.status==='completed' ? '<span class="nv-badge completed">Completed</span>'
+                  : it.status==='ongoing'   ? '<span class="nv-badge ongoing">Ongoing</span>'
+                  : it.status==='hiatus'    ? '<span class="nv-badge hiatus">Hiatus</span>' : '';
+        var tags = it.genres.slice(0,3).map(function(g){return '<span class="nv-tag">#'+escapeHtml(g)+'</span>'}).join(' ');
+        return '<a class="nv-card" href="'+escapeHtml(href)+'" data-slug="'+escapeHtml(slug||'')+'" title="'+escapeHtml(it.title)+'">'
+          + '<div class="nv-cover">'+cover+badge+'</div>'
+          + '<div class="nv-card-body"><div class="nv-title">'+escapeHtml(it.title)+'</div><div class="nv-meta">'+tags+'</div></div>'
+          + '</a>';
+      }).join('');
+    }
+
+    function load(){
+      var cached = cacheGet('homepage:novels');
+      if(cached){ state.items = cached; render(); }
+      return fetchAllByLabel(CFG.NOVEL_INDEX_LABEL, 1000).then(function(entries){
+        state.items = entries.map(function(e){
+          return {
+            title: e.title || '(untitled)',
+            url: e.url,
+            thumb: e.thumb,
+            published: e.published,
+            slug: novelSlug(e.labels),
+            status: statusOf(e.labels),
+            genres: genresOf(e.labels)
+          };
+        });
+        cacheSet('homepage:novels', state.items);
+        render();
+      }).catch(function(err){
+        if(!cached){
+          grid.innerHTML = '<p class="nv-empty" style="grid-column:1/-1">Could not load novel list: '+escapeHtml(String(err))+'<br/>Check that you have at least one post with the <code>novel-index</code> label.</p>';
+        }
+      });
+    }
+
+    var tb = $('#nvToolbar');
+    if(tb){
+      tb.addEventListener('click', function(ev){
+        var b = ev.target.closest('button'); if(!b) return;
+        if(b.dataset.sort){
+          $$('button[data-sort]', tb).forEach(function(x){x.setAttribute('aria-pressed','false')});
+          b.setAttribute('aria-pressed','true');
+          state.sort = b.dataset.sort; render();
+        } else if(b.dataset.filter){
+          var on = b.getAttribute('aria-pressed')!=='true';
+          $$('button[data-filter]', tb).forEach(function(x){x.setAttribute('aria-pressed','false')});
+          b.setAttribute('aria-pressed', on?'true':'false');
+          state.filter = on ? b.dataset.filter : null; render();
+        }
+      });
+    }
+
+    load();
+  })();
+
+  // ---------- Render: chapter list when viewing a novel label ----------
+  // Layout (when illustrations exist):
+  //   [Illustrations]  ← always sorted ascending (Vol 1, Vol 2, ...)
+  //   [Chapters]       ← user-toggle: default DESCENDING (newest first)
+  //
+  // A chapter is treated as an "Illustration" if it has the label "Ilustrasi"
+  // (case-insensitive). The illustration section is hidden when none exist.
+  (function(){
+    var holder = $('#nvChapterList'); if(!holder) return;
+    var label = holder.dataset.label;
+    if(!label) return;
+
+    var ILLUST_RE = /^ilustrasi$/i;
+    function isIllust(c){
+      var ls = c.labels || [];
+      for(var i=0;i<ls.length;i++){ if(ILLUST_RE.test(ls[i])) return true; }
+      return false;
+    }
+    function rowHtml(c){
+      var n = c.num!=null ? '<strong>#'+c.num+'</strong> &middot; ' : '';
+      return '<a href="'+c.url+'" class="nv-pn-row" style="display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-bottom:1px solid var(--border);color:var(--fg)">'
+        +'<span>'+n+escapeHtml(c.title)+'</span>'
+        +'<span style="color:var(--fg-2);font-size:12px">'+(c.published||'').slice(0,10)+'</span>'
+      +'</a>';
+    }
+    function sortByNumAsc(a,b){
+      if(a.num!=null && b.num!=null) return a.num - b.num;
+      if(a.num!=null) return -1;
+      if(b.num!=null) return 1;
+      return new Date(a.published) - new Date(b.published);
+    }
+
+    buildChapterIndex(label).then(function(chapters){
+      if(!chapters.length){ holder.innerHTML = '<p class="nv-empty">No chapters yet.</p>'; return; }
+
+      // Split: illustrations vs regular chapters.
+      var illust  = chapters.filter(isIllust).slice().sort(sortByNumAsc);
+      var regular = chapters.filter(function(c){ return !isIllust(c); });
+
+      // Toolbar — sort applies to the regular Chapters section only.
+      var html = '<div class="nv-chap-toolbar nv-toolbar">'+
+        '<button class="nv-chip" id="nvChapDesc" aria-pressed="true"  type="button">Newest first</button>'+
+        '<button class="nv-chip" id="nvChapAsc"  aria-pressed="false" type="button">Oldest first</button>'+
+        '<span style="flex:1"></span>'+
+        '<input class="nv-chip" id="nvChapFilter" placeholder="Filter chapters…" style="min-width:160px"/>'+
+      '</div><div id="nvChapItems"></div>';
+      holder.innerHTML = html;
+
+      var asc = false, q = '';
+      function applyFilter(arr){
+        if(!q) return arr;
+        var ql=q.toLowerCase();
+        return arr.filter(function(c){return c.title.toLowerCase().indexOf(ql)!==-1});
+      }
+      function sectionHtml(heading, items, hint){
+        if(!items.length) return '';
+        return '<div class="nv-chap-section" style="margin-top:14px">'+
+          '<h3 style="margin:0 0 6px;font-size:14px;color:var(--fg-2);text-transform:uppercase;letter-spacing:.04em">'
+            + escapeHtml(heading)
+            + (hint ? ' <span style="text-transform:none;letter-spacing:0;font-weight:400;color:var(--fg-2);font-size:12px">— '+escapeHtml(hint)+'</span>' : '')
+          + '</h3>'+
+          items.map(rowHtml).join('') +
+        '</div>';
+      }
+      function render(){
+        var illustView  = applyFilter(illust);   // illustrations always asc
+        var regularBase = applyFilter(regular).slice().sort(sortByNumAsc);
+        if(!asc) regularBase.reverse();           // toggle for chapters only
+
+        var parts = '';
+        if(illust.length){
+          parts += sectionHtml('Ilustrasi', illustView, illust.length+' images, oldest \u2192 newest');
+        }
+        parts += sectionHtml('Chapters', regularBase,
+                             regular.length ? (regular.length+' chapters, '+(asc?'oldest \u2192 newest':'newest \u2192 oldest')) : '');
+
+        if(!illustView.length && !regularBase.length){
+          parts = '<p class="nv-empty">No matches.</p>';
+        }
+        $('#nvChapItems').innerHTML = parts;
+      }
+      render();
+      $('#nvChapDesc').addEventListener('click', function(){asc=false;$('#nvChapDesc').setAttribute('aria-pressed','true');$('#nvChapAsc').setAttribute('aria-pressed','false');render()});
+      $('#nvChapAsc').addEventListener('click',  function(){asc=true; $('#nvChapAsc').setAttribute('aria-pressed','true'); $('#nvChapDesc').setAttribute('aria-pressed','false');render()});
+      $('#nvChapFilter').addEventListener('input', debounce(function(e){q=e.target.value;render()},120));
+    }).catch(function(err){
+      holder.innerHTML = '<p class="nv-empty">Could not load chapters: '+escapeHtml(String(err))+'</p>';
+    });
+  })();
+
+  function escapeHtml(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+
+  // ---------- Morph a novel-index post into a "novel detail" landing page ----------
+  // Hides the reader chrome (font controls, prev/next, sticky bottom nav) and
+  // appends a chapter-list section that links into /search/label/<slug>.
+  function morphIntoNovelDetailPage(info, labels){
+    // 1) Strip reader-only UI
+    var killSel = ['.nv-rtoolbar', '#nvPnTop', '#nvPnBottom', '#nvBottom', '#nvProgress'];
+    killSel.forEach(function(s){ var el=document.querySelector(s); if(el) el.remove(); });
+
+    // 2) Pick the novel slug from a non-meta label (e.g. "solo-leveling")
+    var slug = pickNovelLabel(labels);
+
+    // 3) Add a "Read Chapters" CTA right after the article body
+    var article = $('#nvArticle');
+    if(!article) return;
+    var cta = document.createElement('div');
+    cta.className = 'nv-novel-cta';
+    cta.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;margin:24px 0;justify-content:center';
+    if(slug){
+      cta.innerHTML =
+        '<a href="/search/label/'+encodeURIComponent(slug)+'" '+
+           'style="display:inline-block;padding:14px 28px;background:var(--accent);color:#fff;border-radius:10px;text-decoration:none;font-weight:600;font-size:15px">'+
+           '&#128214; Read Chapters &rarr;</a>'+
+        '<button id="nvBookmark" type="button" '+
+           'style="padding:14px 20px;border-radius:10px;border:1px solid var(--border);background:var(--bg-2);color:var(--fg);font-size:14px">&#9734; Bookmark</button>';
+    } else {
+      cta.innerHTML =
+        '<p class="nv-empty" style="margin:0">'+
+        'Add a unique slug label to this post (e.g. <code>solo-leveling</code>) '+
+        'and to every chapter post, then link will appear automatically.</p>';
+    }
+    article.parentNode.insertBefore(cta, article.nextSibling);
+
+    // 3.5) Continue-reading banner (deferred until _nvCR is wired up)
+    setTimeout(function(){
+      try{
+        if(window._nvCR && slug){
+          window._nvCR.setMeta(slug, { title: info.title || slug, thumb: '', url: info.url });
+          window._nvCR.injectNovelDetailBanner(slug, info.title || slug);
+        }
+      }catch(_e){}
+    }, 0);
+
+    // 4) Recent-chapters preview (best-effort; only if we have a slug)
+    if(slug){
+      var preview = document.createElement('section');
+      preview.className = 'nv-recent';
+      preview.style.cssText = 'margin-top:24px';
+      preview.innerHTML = '<h3 style="margin:0 0 10px;font-size:18px">Latest chapters</h3>'+
+        '<div id="nvRecent"><div class="nv-skeleton" style="height:48px;margin-bottom:6px"></div>'+
+        '<div class="nv-skeleton" style="height:48px;margin-bottom:6px"></div>'+
+        '<div class="nv-skeleton" style="height:48px;margin-bottom:6px"></div></div>';
+      cta.parentNode.insertBefore(preview, cta.nextSibling);
+      buildChapterIndex(slug).then(function(list){
+        if(!list.length){
+          $('#nvRecent').innerHTML = '<p class="nv-empty">No chapters yet. Create posts labeled <code>'+escapeHtml(slug)+'</code> to populate this list.</p>';
+          return;
+        }
+        // Exclude illustration entries from the "Latest chapters" preview —
+        // they're shown in a dedicated section on the chapter-list page.
+        var ILLUST_RE = /^ilustrasi$/i;
+        var chaptersOnly = list.filter(function(c){
+          var ls=c.labels||[];
+          for(var i=0;i<ls.length;i++){ if(ILLUST_RE.test(ls[i])) return false; }
+          return true;
+        });
+        var recent = chaptersOnly.slice().reverse().slice(0,10);
+        $('#nvRecent').innerHTML = recent.map(function(c){
+          var n = c.num!=null ? '<strong>#'+c.num+'</strong> &middot; ' : '';
+          return '<a href="'+escapeHtml(c.url)+'" '+
+            'style="display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-bottom:1px solid var(--border);color:var(--fg)">'+
+            '<span>'+n+escapeHtml(c.title)+'</span>'+
+            '<span style="color:var(--fg-2);font-size:12px">'+(c.published||'').slice(0,10)+'</span></a>';
+        }).join('') + '<p style="margin-top:10px;text-align:center"><a href="/search/label/'+encodeURIComponent(slug)+'">View all chapters &rarr;</a></p>';
+      }).catch(function(){
+        $('#nvRecent').innerHTML = '<p class="nv-empty">Could not load chapters.</p>';
+      });
+    }
+
+    // 5) Bookmark wiring (re-uses #nvBookmark we just emitted)
+    var bm = document.getElementById('nvBookmark');
+    if(bm){
+      var key = 'nv:bookmarks';
+      var refresh = function(){
+        var list = ls.get(key, []);
+        var on = list.some(function(b){return b.url===info.url});
+        bm.innerHTML = (on?'&#9733;':'&#9734;') + ' ' + (on?'Bookmarked':'Bookmark');
+      };
+      refresh();
+      bm.addEventListener('click', function(){
+        var list = ls.get(key, []);
+        var i = list.findIndex(function(b){return b.url===info.url});
+        if(i>=0) list.splice(i,1);
+        else list.unshift({url:info.url, title:info.title, novel:slug||'', t:Date.now()});
+        ls.set(key, list.slice(0,500));
+        refresh();
+      });
+    }
+  }
+
+  // ---------- Single post: novel-detail OR chapter-reader mode ----------
+  (function(){
+    var meta = $('#nvPostMeta'); if(!meta) return;
+    var info; try{ info = JSON.parse(meta.textContent) }catch(e){ return; }
+
+    var labels = info.labels || [];
+    var isNovelIndex = labels.some(function(l){ return l.toLowerCase() === 'novel-index'; });
+
+    // === Novel-detail mode: post is the novel landing page, NOT a chapter ===
+    if(isNovelIndex){
+      morphIntoNovelDetailPage(info, labels);
+      return;
+    }
+
+    // === Chapter-reader mode (default for everything else) ===
+    var novelLabel = pickNovelLabel(labels);
+    if(!novelLabel) return;
+    window._nvPostId = info.url;
+    window._nvNovelLabel = novelLabel;
+
+    // Restore reading position
+    var saved = ls.get('nv:pos:'+info.url, null);
+    if(saved && saved.y > 200){
+      // Defer until layout settles
+      setTimeout(function(){ window.scrollTo(0, saved.y); }, 50);
+    }
+
+    buildChapterIndex(novelLabel).then(function(list){
+      var ix = -1;
+      for(var i=0;i<list.length;i++){ if(stripHash(list[i].url)===stripHash(info.url)){ ix=i; break; } }
+      var prev = ix>0 ? list[ix-1] : null;
+      var next = ix>=0 && ix<list.length-1 ? list[ix+1] : null;
+      paintPN($('#nvPnTop'), prev, next);
+      paintPN($('#nvPnBottom'), prev, next);
+      paintBottom(prev, next, novelLabel);
+      installKeyNav(prev, next);
+      installPrefetch(next);
+      buildDrawer(list, info.url);
+
+      // Save last-read for this novel (legacy per-novel key, kept for back-compat)
+      ls.set('nv:lastread:'+novelLabel, {url:info.url, title:info.title, idx:ix, t:Date.now()});
+
+      // Push to global Continue-Reading list (used by homepage section + banner)
+      try{
+        if(window._nvCR){
+          window._nvCR.pushLastRead({
+            slug: novelLabel,
+            novelTitle: novelLabel,
+            chapterTitle: info.title,
+            chapterUrl: info.url,
+            t: Date.now()
+          });
+        }
+      }catch(_e){}
+    }).catch(function(){
+      paintPN($('#nvPnTop'), null, null, 'unavailable');
+      paintPN($('#nvPnBottom'), null, null, 'unavailable');
+    });
+
+    function stripHash(u){return (u||'').replace(/#.*$/,'')}
+
+    function paintPN(host, prev, next, msg){
+      if(!host) return;
+      host.innerHTML = '';
+      host.appendChild(makePN(prev, false, msg));
+      host.appendChild(makePN(next, true, msg));
+    }
+    function makePN(item, isNext, msg){
+      var wrap = document.createElement(item ? 'a' : 'span');
+      wrap.className = (isNext?'next':'') + (item?'':' nv-pn-disabled');
+      if(item){ wrap.href = item.url; wrap.rel = isNext?'next':'prev'; }
+      var label = '<div class="label">'+(isNext?'Next &rarr;':'&larr; Prev')+'</div>';
+      var name  = '<div class="name">'+(item ? escapeHtml(item.title) : (msg||'No '+(isNext?'next':'previous')+' chapter'))+'</div>';
+      wrap.innerHTML = '<div>'+label+name+'</div>';
+      return wrap;
+    }
+    function paintBottom(prev, next, novelLabel){
+      var p = $('#nvBPrev'), n = $('#nvBNext'), idx = $('#nvBNovel');
+      if(p){ if(prev){ p.href = prev.url; p.removeAttribute('aria-disabled'); } else { p.setAttribute('aria-disabled','true'); } }
+      if(n){ if(next){ n.href = next.url; n.removeAttribute('aria-disabled'); } else { n.setAttribute('aria-disabled','true'); } }
+      if(idx){ idx.href = '/search/label/' + encodeURIComponent(novelLabel); }
+    }
+    function installKeyNav(prev, next){
+      document.addEventListener('keydown', function(e){
+        if(e.target && /^(input|textarea|select)$/i.test(e.target.tagName)) return;
+        if(e.key==='ArrowLeft' && prev){ location.href = prev.url; }
+        else if(e.key==='ArrowRight' && next){ location.href = next.url; }
+        else if(e.key==='f' || e.key==='F'){ document.documentElement.classList.toggle('focus'); }
+      });
+    }
+    function installPrefetch(next){
+      if(!next) return;
+      var l = document.createElement('link'); l.rel='prefetch'; l.href=next.url; document.head.appendChild(l);
+    }
+    function buildDrawer(list, currentUrl){
+      var box = $('#nvDrawerList'); if(!box) return;
+      var html = list.map(function(c){
+        var cur = stripHash(c.url)===stripHash(currentUrl) ? 'current' : '';
+        var n = c.num!=null ? '#'+c.num+' &middot; ' : '';
+        return '<a class="'+cur+'" href="'+c.url+'">'+n+escapeHtml(c.title)+'</a>';
+      }).join('');
+      box.innerHTML = html;
+      // Scroll current into view
+      var el = box.querySelector('a.current');
+      if(el) setTimeout(function(){ el.scrollIntoView({block:'center'}); }, 30);
+    }
+
+    // Bookmark
+    var bm = $('#nvBookmark');
+    if(bm){
+      var key = 'nv:bookmarks';
+      var refresh = function(){
+        var list = ls.get(key, []);
+        var on = list.some(function(b){return b.url===info.url});
+        bm.innerHTML = (on?'&#9733;':'&#9734;') + ' ' + (on?'Bookmarked':'Bookmark');
+      };
+      refresh();
+      bm.addEventListener('click', function(){
+        var list = ls.get(key, []);
+        var i = list.findIndex(function(b){return b.url===info.url});
+        if(i>=0) list.splice(i,1);
+        else list.unshift({url:info.url, title:info.title, novel:novelLabel, t:Date.now()});
+        ls.set(key, list.slice(0,500));
+        refresh();
+      });
+    }
+  })();
+
+  // ---------- Reader font / size / focus ----------
+  (function(){
+    var root = document.documentElement;
+    var sizeKey='nv:fontSize', fontKey='nv:fontFamily';
+    var size = ls.get(sizeKey, 18);
+    var fam  = ls.get(fontKey, 'serif');
+    apply();
+    function apply(){
+      root.style.setProperty('--reader-size', size+'px');
+      root.style.setProperty('--reader-font', fam==='sans' ? "system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" : "Georgia,'Times New Roman',serif");
+    }
+    var inc = $('#nvFontInc'), dec = $('#nvFontDec'), tog = $('#nvFontToggle'), focus = $('#nvFocus');
+    if(inc) inc.addEventListener('click', function(){size=Math.min(28,size+1); ls.set(sizeKey,size); apply();});
+    if(dec) dec.addEventListener('click', function(){size=Math.max(13,size-1); ls.set(sizeKey,size); apply();});
+    if(tog) tog.addEventListener('click', function(){fam = fam==='sans'?'serif':'sans'; ls.set(fontKey,fam); apply();});
+    if(focus) focus.addEventListener('click', function(){ document.documentElement.classList.toggle('focus'); });
+  })();
+
+  // ---------- Drawer open/close ----------
+  (function(){
+    var drawer = $('#nvDrawer'); if(!drawer) return;
+    var open = function(){ drawer.setAttribute('open',''); };
+    var close = function(){ drawer.removeAttribute('open'); };
+    var b1 = $('#nvTocBtn'), b2 = $('#nvTocBtn2');
+    if(b1) b1.addEventListener('click', function(){
+      // If we're on a novel label page, drawer already implicit; just scroll to top.
+      if($('#nvChapterList')){ window.scrollTo({top:0,behavior:'smooth'}); return; }
+      // If drawer list is empty (e.g. on home), populate from novel-index label.
+      if(!$('#nvDrawerList').children.length){
+        $('#nvDrawerList').innerHTML = '<p class="nv-empty" style="padding:16px">Open a chapter to see its index, or browse novels from the homepage.</p>';
+      }
+      open();
+    });
+    if(b2) b2.addEventListener('click', open);
+    drawer.addEventListener('click', function(e){
+      var t = e.target.closest ? e.target.closest('[data-close="1"], #nvDrawerClose') : null;
+      if(t) close();
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key==='Escape' && drawer.hasAttribute('open')) close();
+    });
+  })();
+
+  // ---------- Search (novels + chapters) ----------
+  (function(){
+    var input = $('#nvSearch'); var box = $('#nvSearchResults'); if(!input||!box) return;
+    var index = null;
+    function ensureIndex(){
+      if(index) return Promise.resolve(index);
+      // Build a combined index: all novel-index posts + (lazy) chapters when user types more chars.
+      return fetchAllByLabel(CFG.NOVEL_INDEX_LABEL, 500).catch(function(){return []}).then(function(novels){
+        index = novels.map(function(n){ return {kind:'novel', title:n.title, url:n.url, thumb:n.thumb, summary:n.summary}; });
+        return index;
+      });
+    }
+    var run = debounce(function(q){
+      q = q.trim();
+      if(!q){ box.innerHTML=''; box.dataset.open='0'; return; }
+      ensureIndex().then(function(idx){
+        var ql = q.toLowerCase();
+        var hits = idx.filter(function(it){return it.title.toLowerCase().indexOf(ql)!==-1}).slice(0,20);
+        // Optional: also fetch search across all posts via Blogger search feed.
+        var live = fetchFeedJSON(feedRoot().replace(/\/$/,'') + '/feeds/posts/default?alt=json&max-results=20&q=' + encodeURIComponent(q))
+          .then(function(j){ return feedExtract(j).map(function(e){return {kind:'chapter',title:e.title,url:e.url,thumb:e.thumb,summary:e.summary}}); })
+          .catch(function(){return []});
+        live.then(function(extra){
+          // Dedupe by url
+          var seen = {}, all = hits.concat(extra).filter(function(h){if(seen[h.url])return false; seen[h.url]=1; return true;}).slice(0,30);
+          box.innerHTML = all.length ? all.map(function(it){
+            return '<a href="'+it.url+'">'+
+              (it.thumb ? '<img src="'+it.thumb+'" alt="" loading="lazy"/>' : '<span style="width:36px;height:54px;display:inline-block;background:var(--bg-2);border-radius:4px"></span>')+
+              '<span><span class="t">'+escapeHtml(it.title)+'</span><span class="s">'+(it.kind==='novel'?'Novel':'Chapter')+'</span></span></a>';
+          }).join('') : '<p class="nv-empty" style="padding:14px">No results</p>';
+          box.dataset.open='1';
+        });
+      });
+    }, 200);
+    input.addEventListener('input', function(e){ run(e.target.value); });
+    input.addEventListener('focus', function(){ if(input.value.trim()) box.dataset.open='1'; });
+    document.addEventListener('click', function(e){
+      if(!box.contains(e.target) && e.target!==input) box.dataset.open='0';
+    });
+  })();
+
+  // ---------- Cookie consent ----------
+  // States: null (not asked) | 'accepted' (full personalization) | 'rejected' (essentials only).
+  // Essentials are: theme/font preferences, reading position, bookmarks — all stored locally
+  // and never sent off-device. Non-essential = personalized AdSense.
+  var Consent = (function(){
+    var KEY = 'nv:consent';
+    var listeners = [];
+    function get(){ return ls.get(KEY, null); }
+    function set(v){
+      ls.set(KEY, v);
+      // Dispatch the IAB-compatible signal Google's tools listen for.
+      try{ (window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = (v==='accepted' ? 0 : 1); }catch(e){}
+      listeners.forEach(function(fn){ try{ fn(v); }catch(e){} });
+    }
+    function onChange(fn){ listeners.push(fn); }
+    return {get:get, set:set, onChange:onChange};
+  })();
+
+  (function(){
+    var banner = $('#nvCookie'); if(!banner) return;
+    var openBtn = $('#nvCookieReopen');
+    var accept = $('#nvCookieAccept');
+    var reject = $('#nvCookieReject');
+
+    function open(){ banner.dataset.open='1'; banner.setAttribute('aria-hidden','false'); }
+    function close(){ banner.dataset.open='0'; banner.setAttribute('aria-hidden','true'); }
+
+    if(Consent.get() == null){
+      // Slight delay so the banner doesn't fight with first paint
+      setTimeout(open, 400);
+    }
+    accept.addEventListener('click', function(){ Consent.set('accepted'); close(); });
+    reject.addEventListener('click', function(){ Consent.set('rejected'); close(); });
+    if(openBtn){
+      openBtn.addEventListener('click', function(e){ e.preventDefault(); open(); });
+    }
+  })();
+
+  // ---------- AdSense slot rendering ----------
+  (function(){
+    if(!/^ca-pub-\d+/.test(CFG.ADSENSE_CLIENT)) return; // user hasn't set client id
+
+    // Apply stored consent up-front so the global flag is set before any push().
+    (function(){
+      var c = Consent.get();
+      try{ (window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = (c==='accepted' ? 0 : 1); }catch(e){}
+    })();
+
+    function ins(slotName){
+      var slot = CFG.AD_SLOTS[slotName]; if(!slot) return null;
+      var el = document.createElement('ins');
+      el.className='adsbygoogle';
+      el.style.display='block';
+      el.setAttribute('data-ad-client', CFG.ADSENSE_CLIENT);
+      el.setAttribute('data-ad-slot', slot);
+      el.setAttribute('data-ad-format','auto');
+      el.setAttribute('data-full-width-responsive','true');
+      return el;
+    }
+    function push(){ try{ (window.adsbygoogle = window.adsbygoogle||[]).push({}); }catch(e){} }
+    $$('.nv-ad').forEach(function(host){
+      var slot = host.dataset.adSlot; if(!slot) return;
+      var el = ins(slot); if(!el) return;
+      host.appendChild(el); push();
+    });
+    // In-article ads: insert every N paragraphs.
+    var article = $('#nvArticle');
+    if(article){
+      var ps = $$('p', article);
+      var step = CFG.INSERT_AD_EVERY_PARAGRAPHS;
+      for(var i=step; i<ps.length; i+=step){
+        var holder = document.createElement('div');
+        holder.className='nv-ad nv-ad-inarticle';
+        var el = ins('inarticle'); if(!el) break;
+        holder.appendChild(el);
+        ps[i].parentNode.insertBefore(holder, ps[i]);
+        push();
+      }
+    }
+  })();
+
+  // ---------- Lazy-load images already in body (defensive) ----------
+  $$('img').forEach(function(img){
+    if(!img.hasAttribute('loading')) img.setAttribute('loading','lazy');
+    if(!img.hasAttribute('decoding')) img.setAttribute('decoding','async');
+    if(!img.hasAttribute('referrerpolicy')) img.setAttribute('referrerpolicy','no-referrer-when-downgrade');
+  });
+
+  // ====================================================================
+  // SECURITY / ANTI-SCRAPING (intentionally light-touch)
+  // We DO NOT disable right-click, text selection, or copy outright —
+  // that breaks UX (open-in-new-tab, quoting reviews, etc.). Instead we
+  // discourage casual scraping while remaining reader-friendly.
+  // ====================================================================
+  (function(){
+
+    // ---------- Frame-busting (anti-clickjacking) ----------
+    // If our pages get embedded in a hostile <iframe>, escape out.
+    try{
+      if(window.top !== window.self){
+        try{ window.top.location = window.self.location.href; }
+        catch(_e){ document.documentElement.style.display='none'; }
+      }
+    }catch(_e){}
+
+    // ---------- Clipboard watermark on chapter content ----------
+    // When a reader copies a meaningful block of text from the reader
+    // body, append a credit line so attribution survives copy-paste.
+    // This is friendly (still allows copying) but discourages naive
+    // scrapers from re-publishing without credit.
+    function inReader(node){
+      var el = node && (node.nodeType===1 ? node : node.parentElement);
+      while(el && el !== document.body){
+        if(el.id === 'nvArticle') return true;
+        el = el.parentElement;
+      }
+      return false;
+    }
+    document.addEventListener('copy', function(ev){
+      try{
+        var sel = window.getSelection();
+        if(!sel || sel.isCollapsed) return;
+        var text = sel.toString();
+        if(text.length < 80) return;            // small quotes pass through
+        var anchor = sel.anchorNode || sel.focusNode;
+        if(!inReader(anchor)) return;            // only chapter body
+        var src = (location && location.href) || '';
+        var note = '\n\n— Source: ' + src +
+                   '\n  (Fan translation by YourName. Please credit if reposted; ' +
+                   'request takedown via /p/disclaimer.html)';
+        if(ev.clipboardData){
+          ev.clipboardData.setData('text/plain', text + note);
+          ev.preventDefault();
+        }
+      }catch(_e){}
+    }, true);
+
+    // ---------- Friendly context-menu / drag toast ----------
+    // We do NOT block right-click. We just inform once per session that
+    // the work is fan-translated and ask for credit if reused.
+    var TOAST_KEY = 'nv:tlNotice';
+    function maybeToast(){
+      try{ if(sessionStorage.getItem(TOAST_KEY)) return; }catch(_e){}
+      var t = document.createElement('div');
+      t.textContent = 'Fan translation by YourName. Please credit if you reuse — see /p/disclaimer.html';
+      t.style.cssText =
+        'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);' +
+        'background:rgba(0,0,0,.86);color:#fff;padding:10px 16px;' +
+        'border-radius:8px;font:13px system-ui,-apple-system,sans-serif;' +
+        'z-index:99999;max-width:90vw;box-shadow:0 6px 24px rgba(0,0,0,.3);' +
+        'opacity:0;transition:opacity .3s';
+      document.body.appendChild(t);
+      requestAnimationFrame(function(){ t.style.opacity='1'; });
+      setTimeout(function(){
+        t.style.opacity='0';
+        setTimeout(function(){ t.remove(); }, 300);
+      }, 4500);
+      try{ sessionStorage.setItem(TOAST_KEY, '1'); }catch(_e){}
+    }
+    var article = document.getElementById('nvArticle');
+    if(article){
+      article.addEventListener('contextmenu', maybeToast);
+      article.addEventListener('dragstart',  function(e){
+        // Discourage drag-to-save-image / drag-to-copy from chapter body.
+        if(e.target && e.target.tagName === 'IMG'){ e.preventDefault(); }
+        maybeToast();
+      });
+    }
+
+    // ---------- Image hotlink dampener ----------
+    // Mark chapter images so they don't drag-save trivially. Does NOT
+    // prevent View-Source download, but stops casual hotlink/drag.
+    if(article){
+      $$('img', article).forEach(function(img){
+        img.setAttribute('draggable','false');
+        img.style.userSelect = 'none';
+        img.style.webkitUserDrag = 'none';
+      });
+    }
+
+    // ---------- DevTools / scraper sniff (passive, optional) ----------
+    // We don't try to block DevTools (futile + breaks legit use). But we
+    // can detect headless / automated browsers and add a noindex hint
+    // dynamically — search engines stay; aggressive scrapers (which
+    // often send 'HeadlessChrome' UA) get a polite hint.
+    try{
+      var ua = (navigator.userAgent || '').toLowerCase();
+      var headless =
+        /headlesschrome|phantomjs|puppeteer|playwright|electron/.test(ua) ||
+        (navigator.webdriver === true);
+      if(headless){
+        var m = document.querySelector('meta[name="robots"]');
+        if(m) m.setAttribute('content','noindex,nofollow,noarchive');
+      }
+    }catch(_e){}
+
+  })();
+
+  // ---------- Continue Reading + Scroll-to-top ----------
+  (function(){
+    var LAST_KEY = 'nv:lastread';
+    var META_KEY_PREFIX = 'nv:novelmeta:';
+    var MAX_GLOBAL = 20;
+    var MAX_HOMEPAGE = 5;
+
+    function timeAgo(t){
+      if(!t) return '';
+      var d = Math.max(1, Math.floor((Date.now()-t)/1000));
+      if(d<60) return 'just now';
+      if(d<3600) return Math.floor(d/60)+'m ago';
+      if(d<86400) return Math.floor(d/3600)+'h ago';
+      if(d<86400*7) return Math.floor(d/86400)+'d ago';
+      if(d<86400*30) return Math.floor(d/86400/7)+'w ago';
+      return Math.floor(d/86400/30)+'mo ago';
+    }
+    function getMeta(slug){ return ls.get(META_KEY_PREFIX+slug, null); }
+    function setMeta(slug, m){
+      if(!slug) return;
+      var prev = getMeta(slug) || {};
+      ls.set(META_KEY_PREFIX+slug, {
+        title: m.title || prev.title || slug,
+        thumb: m.thumb || prev.thumb || '',
+        url: m.url || prev.url || ''
+      });
+    }
+    function pushLastRead(entry){
+      // entry: {slug, novelTitle, chapterTitle, chapterUrl, t}
+      if(!entry || !entry.slug || !entry.chapterUrl) return;
+      var list = ls.get(LAST_KEY, []);
+      list = list.filter(function(it){ return it.slug !== entry.slug; });
+      list.unshift(entry);
+      ls.set(LAST_KEY, list.slice(0, MAX_GLOBAL));
+    }
+    window._nvCR = { setMeta: setMeta, pushLastRead: pushLastRead, getMeta: getMeta };
+
+    function bigThumb(u){ return (u||'').replace(/\/s72-c\//,'/s400/').replace(/\/s\d+(?:-c)?\//,'/s400/'); }
+    function escAttr(s){ return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+
+    function renderItem(it){
+      var meta = getMeta(it.slug) || {};
+      var thumb = meta.thumb ? bigThumb(meta.thumb) : '';
+      var cover = thumb
+        ? '<img alt="" loading="lazy" decoding="async" src="'+escAttr(thumb)+'"/>'
+        : '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--fg-2);font-size:10px">'+escAttr((it.novelTitle||it.slug||'?').slice(0,2).toUpperCase())+'</div>';
+      return '<a class="nv-continue-card" href="'+escAttr(it.chapterUrl)+'" title="'+escAttr(it.chapterTitle||'')+'">'
+        +'<div class="nv-continue-cover">'+cover+'</div>'
+        +'<div class="nv-continue-meta">'
+        +'<div class="nv-continue-novel">'+escAttr(it.novelTitle||it.slug)+'</div>'
+        +'<div class="nv-continue-chap">'+escAttr(it.chapterTitle||'')+'</div>'
+        +'<div class="nv-continue-time">'+escAttr(timeAgo(it.t))+'</div>'
+        +'</div></a>';
+    }
+
+    function renderHomepageSection(){
+      var section = document.getElementById('nvContinue'); if(!section) return;
+      var listEl = document.getElementById('nvContinueList'); if(!listEl) return;
+      var list = ls.get(LAST_KEY, []);
+      if(!list.length){ section.hidden = true; return; }
+      section.hidden = false;
+      listEl.innerHTML = list.slice(0, MAX_HOMEPAGE).map(renderItem).join('');
+    }
+
+    function openModal(){
+      var modal = document.getElementById('nvContinueModal'); if(!modal) return;
+      var body = document.getElementById('nvContinueModalBody'); if(!body) return;
+      var list = ls.get(LAST_KEY, []);
+      if(!list.length){
+        body.innerHTML = '<p class="nv-empty">No reading history yet.</p>';
+      } else {
+        body.innerHTML = list.map(renderItem).join('');
+      }
+      modal.setAttribute('open','open');
+      modal.setAttribute('aria-hidden','false');
+      document.body.classList.add('nv-modal-open');
+    }
+    function closeModal(){
+      var modal = document.getElementById('nvContinueModal'); if(!modal) return;
+      modal.removeAttribute('open');
+      modal.setAttribute('aria-hidden','true');
+      document.body.classList.remove('nv-modal-open');
+    }
+
+    // Wire homepage controls
+    var seeAll = document.getElementById('nvContinueAll');
+    if(seeAll) seeAll.addEventListener('click', openModal);
+    var clear = document.getElementById('nvContinueClear');
+    if(clear) clear.addEventListener('click', function(){
+      if(!confirm('Clear your reading history? This only removes data from this browser.')) return;
+      ls.set(LAST_KEY, []);
+      renderHomepageSection();
+    });
+
+    // Wire modal
+    var modal = document.getElementById('nvContinueModal');
+    if(modal){
+      modal.addEventListener('click', function(ev){
+        if(ev.target.dataset && ev.target.dataset.close==='1') closeModal();
+      });
+      document.addEventListener('keydown', function(ev){
+        if(ev.key==='Escape' && modal.hasAttribute('open')) closeModal();
+      });
+    }
+
+    // Cache novel meta when homepage grid renders (poll briefly until grid is populated)
+    (function watchGrid(){
+      var grid = document.getElementById('nvGrid'); if(!grid) return;
+      if(grid.dataset.mode !== 'novels') return;
+      var tries = 0;
+      var iv = setInterval(function(){
+        tries++;
+        var cards = grid.querySelectorAll('a.nv-card');
+        if(cards.length){
+          cards.forEach(function(card){
+            var slug = card.getAttribute('data-slug') || '';
+            if(!slug){
+              var href = card.getAttribute('href') || '';
+              var m = href.match(/\/search\/label\/([^?#]+)/);
+              if(m) slug = decodeURIComponent(m[1]);
+            }
+            if(!slug) return;
+            var img = card.querySelector('img');
+            var title = (card.querySelector('.nv-title')||{}).textContent || slug;
+            setMeta(slug, { title: title, thumb: img ? img.getAttribute('src') : '', url: card.getAttribute('href') || '' });
+          });
+          renderHomepageSection();
+          clearInterval(iv);
+        } else if(tries > 40){ clearInterval(iv); }
+      }, 250);
+    })();
+
+    // Initial render (in case user has existing history)
+    renderHomepageSection();
+
+    // ---------- Continue-reading banner on novel-detail page ----------
+    function injectNovelDetailBanner(slug, novelTitle){
+      if(!slug) return;
+      var list = ls.get(LAST_KEY, []);
+      var hit = null;
+      for(var i=0;i<list.length;i++){ if(list[i].slug===slug){ hit=list[i]; break; } }
+      if(!hit) return;
+      var article = document.getElementById('nvArticle'); if(!article) return;
+      // Avoid double-insert
+      if(document.querySelector('.nv-continue-banner[data-slug="'+escAttr(slug)+'"]')) return;
+      var banner = document.createElement('div');
+      banner.className = 'nv-continue-banner';
+      banner.setAttribute('data-slug', slug);
+      banner.innerHTML =
+        '<div>'+
+          '<div class="lbl">Last read</div>'+
+          '<div class="ttl">'+escAttr(hit.chapterTitle||'(no title)')+'</div>'+
+          '<div class="time">'+escAttr(timeAgo(hit.t))+'</div>'+
+        '</div>'+
+        '<span class="grow"></span>'+
+        '<a class="go" href="'+escAttr(hit.chapterUrl)+'">Continue reading &rarr;</a>';
+      article.parentNode.insertBefore(banner, article.nextSibling);
+      // Keep meta fresh
+      setMeta(slug, { title: novelTitle || slug, thumb: '', url: location.pathname });
+    }
+    window._nvCR.injectNovelDetailBanner = injectNovelDetailBanner;
+
+    // ---------- Scroll-to-top button ----------
+    var btn = document.getElementById('nvToTop');
+    if(btn){
+      var threshold = 400;
+      var rafId = 0;
+      function onScroll(){
+        if(rafId) return;
+        rafId = requestAnimationFrame(function(){
+          rafId = 0;
+          var show = (window.scrollY || document.documentElement.scrollTop) > threshold;
+          btn.setAttribute('data-show', show ? '1' : '0');
+        });
+      }
+      window.addEventListener('scroll', onScroll, {passive:true});
+      onScroll();
+      btn.addEventListener('click', function(){
+        try{ window.scrollTo({top:0, behavior:'smooth'}); }
+        catch(e){ window.scrollTo(0,0); }
+      });
+    }
+  })();
+
+})();
+//]]></script>
+
+<!-- =============== SCROLL TO TOP =============== -->
+<button aria-label='Scroll to top' class='nv-totop' id='nvToTop' title='Scroll to top' type='button'>
+  <svg aria-hidden='true' fill='none' height='18' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.4' viewBox='0 0 24 24' width='18'><path d='M12 19V5'/><path d='m5 12 7-7 7 7'/></svg>
+</button>
+
+<!-- =============== "SEE ALL" MODAL (Continue Reading) =============== -->
+<div aria-hidden='true' aria-labelledby='nvContinueModalTitle' class='nv-modal' id='nvContinueModal' role='dialog'>
+  <div class='scrim' data-close='1'/>
+  <div class='panel'>
+    <header>
+      <h3 id='nvContinueModalTitle'>Continue Reading</h3>
+      <span class='grow'/>
+      <button data-close='1' type='button'>Close</button>
+    </header>
+    <div class='body' id='nvContinueModalBody'/>
+  </div>
+</div>
+
+</body>
+</html>
